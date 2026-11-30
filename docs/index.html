@@ -1,0 +1,1817 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Time & Work Solver V1</title><style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--panel:#fff;--ink:#20242b;--muted:#687385;--line:#e1e5eb;--blue:#2459a6;--green:#128568;--purple:#7765c4;--amber:#d28b22}@media(prefers-color-scheme:dark){:root{--bg:#15171b;--panel:#202329;--ink:#f1f3f5;--muted:#a6adba;--line:#383e48;--blue:#8db7ff;--green:#63d4b0;--purple:#b2a4ff;--amber:#f2c477}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}.shell{max-width:1050px;margin:auto;padding:28px 16px 50px}header,.answerhead{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}small{font-size:11px;letter-spacing:.12em;font-weight:750;color:var(--blue)}h1{font-size:30px;margin:5px 0}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);margin:4px 0}.tiny{font-size:12px}.status{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 15px;box-shadow:0 3px 14px #00000008}label{font-weight:650;display:block;margin-bottom:8px}textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--bg);color:var(--ink);font:inherit}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px}button{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:650}.toggle{display:flex;align-items:center;gap:6px;margin:0 0 0 auto;color:var(--muted);font-size:13px}.error{background:#ffe9e5;color:#842b1c;padding:10px;border-radius:8px;margin-top:12px}.answer{font-size:30px;color:var(--green);font-weight:750}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:10px;border-radius:8px;color:var(--muted);font-size:12px}.barrow{display:grid;grid-template-columns:70px 1fr 130px;gap:8px;align-items:center;margin:12px 0;font-size:13px}.track{height:15px;background:var(--line);border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--green);border-radius:99px}.purple{background:var(--purple)}.amber{background:var(--amber)}.timeline{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}.day{flex:1;min-width:48px;text-align:center;padding:8px 4px;border-radius:7px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:12px}.day strong{display:block;font-size:15px}.method{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}.method h3{font-size:16px;margin:0 0 8px}.method li{margin:5px 0}.no{color:var(--muted);font-size:13px}.lang{border-bottom:1px solid var(--line);padding:8px 0}.lang:last-child{border:0}.lang b{font-size:11px;letter-spacing:.08em;color:var(--blue)}.vz{border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 12px;background:var(--bg)}.vz-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px}.vz-dot{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);cursor:pointer}.vz-dot.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:650}.vz-dot.done{background:var(--line)}.vz-title{font-size:14px;color:var(--muted);margin-left:6px}.vz-stage{min-height:170px}.vz-big{font-size:16px;font-weight:650;margin:0 0 10px}.vz-cap{font-size:13px;color:var(--muted);margin:8px 0 6px}.vz-chips{display:flex;flex-wrap:wrap;gap:4px}.vz-chip{padding:3px 8px;border-radius:5px;font-size:13px;background:var(--line);color:var(--muted)}.vz-chip.hl{background:#FAC775;color:#412402;font-weight:650}.vz-row{display:flex;gap:3px;margin:0 0 6px;align-items:stretch}.vz-seg{min-width:0;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;overflow:hidden;white-space:nowrap}.vz-seg.A{background:#9FE1CB;color:#04342C}.vz-seg.B{background:#CECBF6;color:#26215C}.vz-seg.C{background:#B5D4F4;color:#042C53}.vz-seg.D{background:#F4C0D1;color:#4B1528}.vz-seg.T{background:#FAC775;color:#412402}.vz-seg.R{background:#F5C4B3;color:#4A1B0C}.vz-seg.N{background:var(--line);color:var(--muted)}.vz-ticks{margin:0 0 12px}.vz-ticks div{text-align:right;font-size:11px;color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap}.vz-bars{margin:6px 0}.vz-bar{height:24px;border-radius:4px;display:flex;align-items:center;padding:0 8px;font-size:12px;margin:0 0 6px;white-space:nowrap;overflow:hidden}.vz-bar.A{background:#9FE1CB;color:#04342C}.vz-bar.B{background:#CECBF6;color:#26215C}.vz-bar.C{background:#B5D4F4;color:#042C53}.vz-bar.D{background:#F4C0D1;color:#4B1528}.vz-bar.T{background:#FAC775;color:#412402}.vz-bar.R{background:#F5C4B3;color:#4A1B0C}.vz-bar.N{background:var(--line);color:var(--muted)}.vz-eqs{margin-top:10px}.vz-eq{display:flex;gap:10px;align-items:baseline;font-size:14px;margin:0 0 6px}.vz-eq b{font-weight:650;min-width:20px;color:var(--muted)}.vz-eq.b span{font-weight:650}.vz-btns{display:flex;justify-content:space-between;margin-top:12px}.vz-btns button:disabled{opacity:.4;cursor:default}.written{font-size:12px;letter-spacing:.08em;font-weight:750;color:var(--blue);margin:12px 0 4px}.fcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg)}.fcard.mine{border-color:var(--blue)}.fcard code{display:block;margin:6px 0;padding:6px 8px;border-radius:6px;background:var(--panel);font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.worked{font-size:13px;color:var(--green);margin:4px 0}.fsrc{font-size:12px;color:var(--muted)}.fsrc a{color:var(--blue)}.badge{font-size:11px;font-weight:650;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle;border:1px solid var(--line)}.badge.good{background:#d6f5e9;color:#0b5a43;border-color:#9fe1cb}.badge.warn{background:#fdecd0;color:#7a4a00;border-color:#f2c477}.badge.muted{color:var(--muted)}#lib summary{cursor:pointer;font-size:15px}#fform{display:grid;gap:10px;margin:12px 0}#fform label{font-weight:600;font-size:13px;margin:0}#fform input:not([type=checkbox]):not([type=hidden]){width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.fl{font-weight:600;font-size:13px}.chks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}.chk{display:flex;align-items:center;gap:5px;font-weight:400!important}.vars{margin:8px 0;font-size:13px}.vars div{margin:3px 0}#types summary{cursor:pointer;font-size:15px}.trow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.trow:last-child{border:0}.tname{flex:1;min-width:0}.tmark{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}.tmark.supported{background:#d6f5e9;color:#0b5a43}.tmark.partial{background:#fdecd0;color:#7a4a00}.tmark.planned{background:var(--line);color:var(--muted)}#kind{font-weight:600}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}@media(max-width:720px){.grid{grid-template-columns:1fr}header,.answerhead{display:block}.status{display:inline-block;margin-top:8px}.toggle{margin-left:0}}
+
+</style></head><body><main class="shell"><header><div><small>APTITUDE LEARNING TOOL · VERSION 1</small><h1>Time & Work Solver</h1><p class="muted">Paste a question. Compare applicable methods. Learn with visual steps.</p></div><span id="status" class="status">Checking…</span></header><section class="panel"><label for="question">Paste your Time & Work question</label><textarea id="question" rows="4" placeholder="A can complete a job in 12 days and B in 15 days. How long together?"></textarea><div class="actions"><button id="solve" class="primary">Solve question</button><button id="example">Load example</button><label class="toggle"><input type="checkbox" id="demo"> Demo parser (no API)</label></div><p class="muted tiny">OpenRouter understands the wording. The local math engine calculates the answer.</p><div id="error" class="error" hidden></div></section><section id="result" hidden><div class="answerhead"><div><small>FINAL ANSWER</small><div id="answer" class="answer"></div><div id="kind" class="muted"></div></div><button id="copy">Copy solution</button></div><div class="grid"><article class="panel"><h2>Question analysis & visualization</h2><pre id="parsed"></pre><div id="visual"></div></article><article class="panel"><h2>Explanation · English + Tamil</h2><div id="explanation"></div></article></div><section class="panel"><h2>Formulas & shortcuts</h2><div id="formulas"></div></section><section class="panel"><h2>Solving methods</h2><p class="muted tiny">Applicable methods are calculated. Unsuitable methods are labelled, not forced.</p><div id="methods"></div></section></section><details class="panel" id="types"><summary><b>Question types</b> · what this app can solve</summary><div id="typesbody"></div></details><details class="panel" id="lib"><summary><b>Formula library</b> · add your own formulas & shortcuts</summary><div id="libbody"></div></details><footer>V1 · LCM · Fraction · Percentage · Alternate-day · Efficiency ratio</footer></main><script>
+const MODS = {
+"solver": function (module, exports, require, __dirname) {
+'use strict';
+
+const { attachScenes } = require('./scenes');
+
+/* ---------- helpers ---------- */
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; }
+function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
+function clean(n) { return Math.abs(n) < 1e-10 ? 0 : Number(n.toFixed(10)); }
+function money(n) { return clean(Math.round(n * 100) / 100); }
+
+// Number -> readable mixed fraction ("6 2/3"). Falls back to a decimal when no neat fraction exists.
+function frac(x) {
+  if (!Number.isFinite(x)) return String(x);
+  const sign = x < 0 ? '-' : '';
+  x = Math.abs(x);
+  let bn = Math.round(x), bd = 1, err = Math.abs(x - bn);
+  for (let d = 1; d <= 10000; d++) {
+    const n = Math.round(x * d), e = Math.abs(x - n / d);
+    if (e < err) { bn = n; bd = d; err = e; }
+    if (e < 1e-10) break;
+  }
+  if (err > 1e-6) return sign + String(clean(x));
+  const g = gcd(bn, bd);
+  bn /= g; bd /= g;
+  if (bd === 1) return sign + bn;
+  const w = Math.floor(bn / bd), r = bn % bd;
+  return sign + (w ? `${w} ${r}/${bd}` : `${r}/${bd}`);
+}
+
+const method = (name, answer, steps, unit = 'days') => ({ name, applicable: true, answer, steps, unit });
+const notApplicable = (name, reason) => ({ name, applicable: false, reason });
+const trim = s => String(s).trim();
+const isNum = v => v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v));
+
+function base(type, p) {
+  return { ok: true, questionType: type, parsed: p, methods: [], visualization: null, finalAnswer: null, explanation: { en: [], ta: [] } };
+}
+
+function checkNames(list, label = 'worker') {
+  const seen = new Set();
+  for (const item of list) {
+    const key = trim(item.name).toLowerCase();
+    if (seen.has(key)) throw Error(`Duplicate ${label} name "${item.name}". Use unique names.`);
+    seen.add(key);
+  }
+}
+
+function check(ws, field, min = 2) {
+  if (!Array.isArray(ws) || ws.length < min) throw Error(`At least ${min} workers are required.`);
+  for (const w of ws) if (!w || !w.name || !(Number(w[field]) > 0)) throw Error(`Each worker needs a valid ${field}.`);
+  checkNames(ws);
+}
+
+/* ---------- shared step-by-step writers (Fraction & Percentage methods) ---------- */
+// items: [{ name, days, sign }]  (sign -1 = removes work: outlet pipe / leak)
+function fractionSteps(items, o = {}) {
+  const unit = o.unit || 'days', one = o.one || 'day', thing = o.thing || 'job';
+  const steps = [`Take the whole ${thing} as 1.`];
+  items.forEach(x => steps.push(`${x.name}: finishes 1 whole ${thing} in ${x.days} ${unit}, so work in 1 ${one} = 1 ÷ ${x.days} = 1/${x.days}${x.sign < 0 ? ' (this one removes work)' : ''}`));
+  const net = items.reduce((s, x) => s + x.sign / x.days, 0), aNet = Math.abs(net);
+  if (aNet < 1e-12) { steps.push('The net work per unit time is 0, so it never finishes.'); return steps; }
+  const sg = (x, i) => (i === 0 ? (x.sign < 0 ? '−' : '') : (x.sign < 0 ? ' − ' : ' + '));
+  if (items.every(x => Number.isInteger(x.days))) {
+    const L = items.map(x => x.days).reduce(lcm, 1), k = items.map(x => L / x.days);
+    if (items.length > 1) {
+      steps.push(`Make the denominators equal: LCM(${items.map(x => x.days).join(', ')}) = ${L}`);
+      items.forEach((x, i) => steps.push(`${x.name}: 1/${x.days} = (1 × ${k[i]})/(${x.days} × ${k[i]}) = ${k[i]}/${L}`));
+    }
+    const netN = items.reduce((s, x, i) => s + x.sign * k[i], 0), a = Math.abs(netN);
+    if (items.length > 1) steps.push(`Add the fractions (add the tops, keep the bottom): ${items.map((x, i) => `${sg(x, i)}${k[i]}/${L}`).join('')} = (${items.map((x, i) => `${sg(x, i)}${k[i]}`).join('')})/${L} = ${a}/${L}`);
+    const g = gcd(a, L), n = a / g, d = L / g;
+    if (g > 1) steps.push(`Simplify: ${a}/${L} = ${n}/${d} (divide top and bottom by ${g})`);
+    steps.push(`Time = 1 ÷ (${n}/${d}) = 1 × ${d}/${n} = ${frac(d / n)} ${unit} (flip the fraction)`);
+    steps.push(`Check: ${frac(d / n)} × ${n}/${d} = 1 whole ${thing} ✓`);
+  } else {
+    if (items.length > 1) steps.push(`Add: ${items.map((x, i) => `${sg(x, i)}${frac(1 / x.days)}`).join('')} = ${frac(aNet)} per ${one}`);
+    steps.push(`Time = 1 ÷ ${frac(aNet)} = ${frac(1 / aNet)} ${unit} (flip the fraction)`);
+    steps.push(`Check: ${frac(1 / aNet)} × ${frac(aNet)} = 1 whole ${thing} ✓`);
+  }
+  return steps;
+}
+
+function percentSteps(items, o = {}) {
+  const unit = o.unit || 'days', one = o.one || 'day', thing = o.thing || 'job';
+  const pct = items.map(x => 100 / x.days), pt = v => `${frac(v)}%`;
+  const approx = v => (Number.isInteger(clean(v)) ? '' : ` (≈ ${clean(Number(v.toFixed(4)))}%)`);
+  const steps = [`Take the whole ${thing} as 100%.`];
+  items.forEach((x, i) => steps.push(`${x.name}: 100% ÷ ${x.days} ${unit} = ${pt(pct[i])} per ${one}${approx(pct[i])}${x.sign < 0 ? ' (this one removes work)' : ''}`));
+  const sum = items.reduce((s, x, i) => s + x.sign * pct[i], 0), a = Math.abs(sum);
+  if (a < 1e-9) { steps.push('The net work per unit time is 0, so it never finishes.'); return steps; }
+  if (items.length > 1) steps.push(`Add: ${items.map((x, i) => `${i === 0 ? (x.sign < 0 ? '−' : '') : (x.sign < 0 ? ' − ' : ' + ')}${pt(pct[i])}`).join('')} = ${pt(a)} per ${one}`);
+  steps.push(`Time = 100% ÷ ${pt(a)} = ${frac(100 / a)} ${unit}`);
+  steps.push(`Check: ${frac(100 / a)} × ${pt(a)} = 100% ✓`);
+  return steps;
+}
+
+/* ---------- 1. individual & combined work ---------- */
+function combined(p) {
+  check(p.workers, 'days');
+  const ws = p.workers.map(w => ({ name: trim(w.name), days: +w.days, rate: 1 / +w.days }));
+  const rate = ws.reduce((s, w) => s + w.rate, 0), ans = 1 / rate;
+  const o = base('Individual & Combined Work', p);
+
+  if (ws.every(w => Number.isInteger(w.days))) {
+    const total = ws.map(w => w.days).reduce(lcm, 1);
+    const units = ws.map(w => ({ name: w.name, days: w.days, perDay: total / w.days }));
+    const sum = units.reduce((s, u) => s + u.perDay, 0);
+    o.methods.push(method('LCM method', clean(total / sum), [
+      `LCM(${ws.map(w => w.days).join(', ')}) = ${total} units`,
+      ...units.map(u => `${u.name}: ${total}/${u.days} = ${u.perDay} units/day`),
+      `Combined efficiency = ${sum} units/day`,
+      `Time = ${total}/${sum} = ${frac(ans)} days`]));
+  } else {
+    o.methods.push(notApplicable('LCM method', 'Whole-number completion times are needed for this convenient LCM model.'));
+  }
+  const wi = ws.map(w => ({ name: w.name, days: w.days, sign: 1 }));
+  o.methods.push(method('Fraction method', clean(ans), fractionSteps(wi)));
+  o.methods.push(method('Percentage method', clean(ans), percentSteps(wi)));
+
+  o.finalAnswer = frac(ans) + ' days';
+  o.numericAnswer = clean(ans);
+  o.visualization = { type: 'combined_work', workers: ws.map(w => ({ name: w.name, days: w.days, percentPerDay: clean(w.rate * 100) })), combinedRate: clean(rate * 100) };
+  o.explanation.en = ['Find each worker’s one-day work.', 'Add the daily rates because they work together.', 'Divide the whole job by the combined daily rate.'];
+  o.explanation.ta = ['ஒவ்வொருவரும் ஒரு நாளில் செய்யும் வேலையைக் கணக்கிடு.', 'ஒன்றாக வேலை செய்வதால் தினசரி வேலை அளவுகளைக் கூட்டு.', 'மொத்த வேலையை combined daily rate-ஆல் வகுத்தால் நாட்கள் கிடைக்கும்.'];
+  return o;
+}
+
+/* ---------- 2. percentage work ---------- */
+function percentage(p) {
+  check(p.workers, 'days');
+  const ws = p.workers.map(w => ({ name: trim(w.name), percent: +w.percent, days: +w.days }));
+  if (ws.some(w => !(w.percent > 0 && w.percent <= 100))) throw Error('Each percentage must be above 0 and at most 100.');
+  ws.forEach(w => { w.rate = w.percent / w.days; });
+  const rate = ws.reduce((s, w) => s + w.rate, 0), ans = 100 / rate;
+  const o = base('Percentage Work', p);
+
+  o.methods.push(method('Percentage method', clean(ans), [
+    ...ws.map(w => `${w.name}: ${w.percent}%/${w.days} = ${clean(w.rate)}% per day`),
+    `Combined daily work = ${clean(rate)}%`,
+    `Time = 100/${clean(rate)} = ${frac(ans)} days`]));
+  o.methods.push(method('Fraction method', clean(ans), [
+    ...ws.map(w => `${w.name}: daily fraction = ${frac(w.percent / 100 / w.days)}`),
+    `Combined daily fraction = ${frac(rate / 100)}`,
+    `Time = 1/${frac(rate / 100)} = ${frac(ans)} days`]));
+  o.methods.push(notApplicable('LCM method', 'Fraction/percentage methods are the natural exact methods for percentage data.'));
+
+  o.finalAnswer = frac(ans) + ' days';
+  o.numericAnswer = clean(ans);
+  o.visualization = { type: 'percentage_work', workers: ws.map(w => ({ name: w.name, percent: w.percent, days: w.days, rate: clean(w.rate) })), combinedRate: clean(rate) };
+  o.explanation.en = ['Convert each percentage into percentage completed per day.', 'Add the daily percentages.', 'Divide 100% by the combined daily percentage.'];
+  o.explanation.ta = ['ஒவ்வொருவரின் சதவீதத்தையும் நாட்களால் வகுத்து ஒரு நாள் வேலையை காண்க.', 'தினசரி சதவீதங்களை கூட்டுக.', '100%-ஐ combined daily percentage-ஆல் வகுக்கவும்.'];
+  return o;
+}
+
+/* ---------- 3. fraction of work completed ---------- */
+function partial(p) {
+  const days = +p.days;
+  let n, d;
+  if (typeof p.fraction === 'number') { n = p.fraction; d = 1; }
+  else [n, d] = String(p.fraction || '').split('/').map(Number);
+  if (d === undefined) d = 1;
+  if (!(days > 0 && n > 0 && d >= n)) throw Error('Use a fraction such as 17/27 (not above 1) and positive days.');
+  const rate = n / d / days, ans = 1 / rate;
+  const o = base('Fraction of Work Completed', p);
+
+  o.methods.push(method('Fraction method', clean(ans), [
+    `Completed ${frac(n)}/${d} in ${days} days`,
+    `One-day work = (${n}/${d})/${days} = ${frac(rate)}`,
+    `Full time = 1/${frac(rate)} = ${frac(ans)} days`]));
+  o.methods.push(method('Percentage method', clean(ans), [
+    `${n}/${d} = ${clean(n / d * 100)}%`,
+    `Daily work = ${clean(rate * 100)}%`,
+    `Full time = 100/${clean(rate * 100)} = ${frac(ans)} days`]));
+  o.methods.push(notApplicable('LCM method', 'The fraction method is the direct natural method.'));
+
+  o.finalAnswer = frac(ans) + ' days';
+  o.numericAnswer = clean(ans);
+  o.visualization = { type: 'partial_work', fraction: `${n}/${d}`, completed: n / d, days, dailyRate: rate * 100 };
+  o.explanation.en = ['Divide the completed fraction by days to get one-day work.', 'Take its reciprocal to get the full-job time.'];
+  o.explanation.ta = ['முடித்த fraction-ஐ நாட்களால் வகுத்தால் ஒரு நாள் வேலை கிடைக்கும்.', 'அதன் reciprocal எடுத்தால் முழு வேலையை முடிக்கும் நாட்கள் கிடைக்கும்.'];
+  return o;
+}
+
+/* ---------- 4. alternate-day work ---------- */
+function alternate(p) {
+  check(p.workers, 'days');
+  if (p.workers.length !== 2) throw Error('The alternate-day model supports exactly two workers.');
+  const [a, b] = p.workers.map(w => ({ name: trim(w.name), days: +w.days, rate: 1 / +w.days }));
+
+  let seq = [a, b];
+  if (p.first !== undefined && p.first !== null && trim(p.first) !== '') {
+    const f = trim(p.first).toLowerCase();
+    if (f === b.name.toLowerCase()) seq = [b, a];
+    else if (f !== a.name.toLowerCase()) throw Error(`"first" must be ${a.name} or ${b.name}.`);
+  }
+  const target = (p.target === undefined || p.target === null || p.target === 'full') ? 1 : +p.target / 100;
+  if (!(target > 0 && target <= 1)) throw Error('Target must be "full" or a percentage from 1 to 100.');
+
+  let done = 0, day = 0, lastRaw = 0;
+  const rows = [];
+  while (done < target - 1e-10) {
+    if (day >= 2000) throw Error('This takes more than 2000 alternating days; too long to list day by day.');
+    const w = seq[day % 2], work = Math.min(w.rate, target - done);
+    done += work; day++; lastRaw = work;
+    rows.push({ day, worker: w.name, work: clean(work), cumulative: clean(done) });
+  }
+  const elapsed = rows.length - 1 + lastRaw / seq[(rows.length - 1) % 2].rate;
+  const o = base('Alternate-day Work', p);
+
+  o.methods.push(method('Alternate-day timeline', clean(elapsed), rows.map(r => `Day ${r.day}: ${r.worker} works ${frac(r.work)}; cumulative = ${clean(r.cumulative * 100)}%`).concat([`Total time = ${frac(elapsed)} days`])));
+
+  if (Number.isInteger(a.days) && Number.isInteger(b.days)) {
+    const total = lcm(a.days, b.days);
+    const u = seq.map(w => total / w.days), pair = u[0] + u[1], need = total * target;
+    const cycles = Math.floor(need / pair + 1e-9), rem = clean(need - cycles * pair);
+    let t;
+    const steps = [
+      `LCM(${a.days}, ${b.days}) = ${total} units; target = ${clean(need)} units`,
+      `${seq[0].name} = ${u[0]} units/day, ${seq[1].name} = ${u[1]} units/day`,
+      `2-day cycle (${seq[0].name} then ${seq[1].name}) = ${pair} units`,
+      `Full cycles = ${cycles} → ${cycles * pair} units in ${cycles * 2} days`];
+    if (rem <= 1e-9) { t = cycles * 2; steps.push('No work remains.'); }
+    else if (rem <= u[0] + 1e-9) { t = cycles * 2 + rem / u[0]; steps.push(`Remaining ${rem} units: ${seq[0].name} needs ${rem}/${u[0]} = ${frac(rem / u[0])} day`); }
+    else { t = cycles * 2 + 1 + (rem - u[0]) / u[1]; steps.push(`Remaining ${rem} units: ${seq[0].name} does ${u[0]} on one day, then ${seq[1].name} needs ${clean(rem - u[0])}/${u[1]} = ${frac((rem - u[0]) / u[1])} day`); }
+    steps.push(`Total time = ${frac(t)} days`);
+    o.methods.push(method('LCM method', clean(t), steps));
+  } else {
+    o.methods.push(notApplicable('LCM method', 'Whole-number completion times are needed for the LCM unit blocks.'));
+  }
+  o.methods.push(method('Fraction method', clean(elapsed), [
+    `${a.name} daily work = 1/${a.days}`, `${b.name} daily work = 1/${b.days}`,
+    `Work in one 2-day cycle = ${frac(a.rate + b.rate)}`,
+    'Apply each rate on its assigned day, counting only the needed part of the last day.',
+    `Total time = ${frac(elapsed)} days`]));
+
+  o.finalAnswer = frac(elapsed) + ' days';
+  o.numericAnswer = clean(elapsed);
+  o.visualization = { type: 'alternate_days', rows };
+  o.explanation.en = ['List who works on each day.', 'Add that worker’s daily contribution.', 'On the last day, count only the fraction of the day needed.'];
+  o.explanation.ta = ['ஒவ்வொரு நாளும் யார் வேலை செய்கிறார்கள் என்று வரிசைப்படுத்து.', 'அந்த நாளின் வேலையை cumulative work-இல் சேர்.', 'கடைசி நாளில் மீதமுள்ள வேலையை முடிக்கத் தேவையான நாளின் பகுதியை மட்டும் கணக்கிடு.'];
+  return o;
+}
+
+/* ---------- 5. efficiency ratio ---------- */
+function efficiency(p) {
+  const r = p.ratio || {}, names = Object.keys(r), days = +p.combinedDays;
+  if (names.length < 2 || names.some(n => !(+r[n] > 0)) || !(days > 0)) throw Error('Provide a positive efficiency ratio and combined days.');
+  const sum = names.reduce((s, n) => s + +r[n], 0), total = sum * days;
+  const o = base('Efficiency Ratio', p);
+  o.methods.push(method('Efficiency ratio method', clean(total), [
+    `Efficiency ratio = ${names.map(n => `${n}:${r[n]}`).join(' = ')}`,
+    `Combined efficiency = ${sum} units/day`,
+    `Total work = ${days} × ${sum} = ${clean(total)} units`,
+    ...names.map(n => `${n} alone would take ${frac(total / +r[n])} days`)], 'work units'));
+  o.finalAnswer = frac(total) + ' work units';
+  o.numericAnswer = clean(total);
+  o.visualization = { type: 'efficiency_ratio', ratio: names.map(n => ({ name: n, value: +r[n] })), totalWork: clean(total) };
+  o.explanation.en = ['Treat ratio values as efficiency units.', 'Add them to get combined daily efficiency.', 'Multiply by the combined duration to get total work units.'];
+  o.explanation.ta = ['Ratio values-ஐ efficiency units-ஆக எடுத்துக்கொள்.', 'அவற்றைக் கூட்டி combined efficiency கண்டுபிடி.', 'Combined days-ஆல் பெருக்கினால் total work units கிடைக்கும்.'];
+  return o;
+}
+
+/* ---------- 6. pipes & cisterns ---------- */
+function pipes(p) {
+  const ps = p.pipes;
+  if (!Array.isArray(ps) || ps.length < 1) throw Error('At least one pipe is required.');
+  for (const x of ps) if (!x || !x.name || !(Number(x.hours) > 0)) throw Error('Each pipe needs a name and positive hours.');
+  checkNames(ps, 'pipe');
+  const list = ps.map(x => ({
+    name: trim(x.name), hours: +x.hours,
+    outlet: /^(out|leak|empty|waste|drain)/i.test(trim(x.kind || '')),
+    sign: /^(out|leak|empty|waste|drain)/i.test(trim(x.kind || '')) ? -1 : 1
+  }));
+  list.forEach(x => { x.rate = x.sign / x.hours; });
+  const net = list.reduce((s, x) => s + x.rate, 0);
+  const o = base('Pipes & Cisterns', p);
+  const kind = x => (x.outlet ? 'outlet' : 'inlet');
+  const stuck = Math.abs(net) < 1e-12;
+  const ans = stuck ? null : 1 / Math.abs(net);
+  const verb = net > 0 ? 'fill' : 'empty';
+
+  if (list.every(x => Number.isInteger(x.hours))) {
+    const L = list.map(x => x.hours).reduce(lcm, 1);
+    const netUnits = list.reduce((s, x) => s + x.sign * (L / x.hours), 0);
+    const steps = [`Tank capacity = LCM(${list.map(x => x.hours).join(', ')}) = ${L} units`,
+      ...list.map(x => `${x.name} (${kind(x)}): ${x.sign > 0 ? '+' : '-'}${L / x.hours} units/hour`),
+      `Net = ${netUnits} units/hour`];
+    steps.push(stuck ? 'Inflow equals outflow, so the level never changes.' : `Time to ${verb} = ${L}/${Math.abs(netUnits)} = ${frac(ans)} hours`);
+    o.methods.push(method('LCM method', stuck ? 'never' : clean(ans), steps, stuck ? '' : 'hours'));
+  } else {
+    o.methods.push(notApplicable('LCM method', 'Whole-number hours are needed for the LCM capacity model.'));
+  }
+  const pi = list.map(x => ({ name: x.name, days: x.hours, sign: x.sign })), po = { unit: 'hours', one: 'hour', thing: 'tank' };
+  o.methods.push(method('Fraction method', stuck ? 'never' : clean(ans), fractionSteps(pi, po), stuck ? '' : 'hours'));
+  o.methods.push(method('Percentage method', stuck ? 'never' : clean(ans), percentSteps(pi, po), stuck ? '' : 'hours'));
+
+  o.finalAnswer = stuck ? 'Never (inflow equals outflow)' : `${frac(ans)} hours to ${verb}`;
+  o.numericAnswer = stuck ? null : clean(ans);
+  const maxAbs = Math.max(...list.map(x => Math.abs(x.rate)));
+  o.visualization = { type: 'bars', title: 'Flow per hour (fraction of tank)', items: list.map(x => ({ name: x.name, value: Math.abs(x.rate) / maxAbs * 100, label: `${x.sign > 0 ? '+' : '-'}${frac(1 / x.hours)} / h` })) };
+  o.explanation.en = ['Inlet pipes add to the tank; outlet pipes and leaks remove from it.', 'Find each pipe’s one-hour part: +1/hours for inlets, −1/hours for outlets.', 'Add them to get the net part per hour, then take the reciprocal for the time.'];
+  o.explanation.ta = ['Inlet pipe தொட்டியை நிரப்பும்; outlet pipe / கசிவு தொட்டியை காலி செய்யும்.', 'ஒவ்வொரு pipe-ன் ஒரு மணிநேர பகுதி: inlet +1/மணி, outlet −1/மணி.', 'அவற்றைக் கூட்டி net பகுதியைக் காண்க; அதன் reciprocal தான் நேரம்.'];
+  return o;
+}
+
+/* ---------- 7. wages ---------- */
+function wages(p) {
+  check(p.workers, 'days');
+  const total = +p.total;
+  if (!(total > 0)) throw Error('Total wages must be a positive amount.');
+  const cur = p.currency ? trim(p.currency) : '';
+  const ws = p.workers.map(w => ({ name: trim(w.name), days: +w.days, rate: 1 / +w.days, worked: isNum(w.daysWorked) ? +w.daysWorked : null }));
+  if (ws.some(w => w.worked !== null && !(w.worked > 0))) throw Error('Days worked must be positive.');
+  const together = 1 / ws.reduce((s, w) => s + w.rate, 0);
+  ws.forEach(w => { if (w.worked === null) w.worked = together; w.work = w.rate * w.worked; });
+  const W = ws.reduce((s, w) => s + w.work, 0);
+  ws.forEach(w => { w.share = w.work / W; w.pay = total * w.share; });
+  const o = base('Wages (shared by work done)', p);
+  const answerText = ws.map(w => `${w.name}: ${cur}${money(w.pay)}`).join(' · ');
+
+  o.methods.push(method('Work-share method', answerText, [
+    ...ws.map(w => `${w.name}: work done = (1/${w.days}) × ${frac(w.worked)} days = ${frac(w.work)} of the job`),
+    `Total work done = ${frac(W)}`,
+    ...ws.map(w => `${w.name}'s share = ${frac(w.share)} → ${cur}${money(w.pay)}`)], ''));
+
+  const sameTime = ws.every(w => Math.abs(w.worked - ws[0].worked) < 1e-9);
+  if (sameTime && ws.every(w => Number.isInteger(w.days))) {
+    const L = ws.map(w => w.days).reduce(lcm, 1), u = ws.map(w => L / w.days), S = u.reduce((s, x) => s + x, 0);
+    o.methods.push(method('Efficiency-ratio method', answerText, [
+      `Same working time, so wages are in the ratio of efficiencies (L = ${L})`,
+      `Ratio ${ws.map(w => w.name).join(':')} = ${u.join(':')}`,
+      ...ws.map((w, i) => `${w.name} = ${total} × ${u[i]}/${S} = ${cur}${money(total * u[i] / S)}`)], ''));
+  } else {
+    o.methods.push(notApplicable('Efficiency-ratio method', 'Workers worked for different durations, so the work-share method is used.'));
+  }
+  o.finalAnswer = answerText;
+  o.numericAnswer = null;
+  o.visualization = { type: 'bars', title: 'Share of the total wages', items: ws.map(w => ({ name: w.name, value: w.share * 100, label: `${cur}${money(w.pay)}` })) };
+  o.explanation.en = ['Wages are divided in proportion to the work each person actually did.', 'Work done = one-day work × days worked.', 'Each share = total wages × (their work ÷ total work).'];
+  o.explanation.ta = ['ஊதியம் ஒவ்வொருவரும் செய்த வேலையின் விகிதத்தில் பிரிக்கப்படும்.', 'செய்த வேலை = ஒரு நாள் வேலை × வேலை செய்த நாட்கள்.', 'ஒவ்வொருவரின் பங்கு = மொத்த ஊதியம் × (அவர் வேலை ÷ மொத்த வேலை).'];
+  return o;
+}
+
+/* ---------- 8. workers joining / leaving ---------- */
+function joinLeave(p) {
+  check(p.workers, 'days');
+  const ws = p.workers.map(w => ({
+    name: trim(w.name), days: +w.days, rate: 1 / +w.days,
+    start: isNum(w.start) ? +w.start : 0,
+    stop: isNum(w.stop) ? +w.stop : null,
+    before: isNum(w.leavesBeforeEnd) ? +w.leavesBeforeEnd : null
+  }));
+  for (const w of ws) {
+    if (!(w.start >= 0)) throw Error(`${w.name}: start day must be 0 or more.`);
+    if (w.stop !== null && !(w.stop > w.start)) throw Error(`${w.name}: stop day must be after the start day.`);
+    if (w.before !== null && !(w.before >= 0)) throw Error(`${w.name}: "leaves before end" must be 0 or more.`);
+    if (w.stop !== null && w.before !== null) throw Error(`${w.name}: give either a stop day or "leaves before end", not both.`);
+  }
+  const o = base('Workers Joining & Leaving', p);
+  const contribution = {};
+  let T;
+
+  if (ws.some(w => w.before !== null)) {
+    if (ws.some(w => w.stop !== null)) throw Error('Mixing fixed stop days with "leaves before end" is not supported.');
+    const R = ws.reduce((s, w) => s + w.rate, 0);
+    const k = ws.reduce((s, w) => s + w.rate * ((w.before || 0) + w.start), 0);
+    T = (1 + k) / R;
+    for (const w of ws) {
+      if (T - (w.before || 0) < w.start - 1e-9) throw Error(`${w.name} would leave before joining; check the values.`);
+      contribution[w.name] = w.rate * (T - (w.before || 0) - w.start);
+    }
+    o.methods.push(method('Equation method', clean(T), [
+      'Let the whole job take T days.',
+      ...ws.map(w => `${w.name} works ${w.start ? `from day ${w.start} ` : ''}for T − ${(w.before || 0) + w.start} days → (T − ${(w.before || 0) + w.start})/${w.days}`),
+      `Sum of work = 1  ⇒  ${ws.map(w => `(T − ${(w.before || 0) + w.start})/${w.days}`).join(' + ')} = 1`,
+      `T × ${frac(R)} = ${frac(1 + k)}`,
+      `T = ${frac(T)} days`]));
+  } else {
+    const times = [...new Set([0, ...ws.map(w => w.start), ...ws.filter(w => w.stop !== null).map(w => w.stop)])].sort((x, y) => x - y);
+    ws.forEach(w => { contribution[w.name] = 0; });
+    let done = 0, finish = null;
+    const steps = [];
+    for (let i = 0; i < times.length && finish === null; i++) {
+      const t0 = times[i], t1 = i + 1 < times.length ? times[i + 1] : Infinity;
+      const active = ws.filter(w => w.start <= t0 + 1e-12 && (w.stop === null || w.stop > t0 + 1e-12));
+      const rate = active.reduce((s, w) => s + w.rate, 0);
+      const label = active.length ? active.map(w => w.name).join(' + ') : 'nobody';
+      if (Number.isFinite(t1)) {
+        const seg = rate * (t1 - t0);
+        if (rate > 0 && done + seg >= 1 - 1e-10) {
+          finish = t0 + (1 - done) / rate;
+          active.forEach(w => { contribution[w.name] += w.rate * (finish - t0); });
+          steps.push(`Day ${frac(t0)}–${frac(t1)}: ${label} (${frac(rate)} per day); remaining ${frac(1 - done)} ÷ ${frac(rate)} = ${frac(finish - t0)} days → finishes on day ${frac(finish)}`);
+        } else {
+          done += seg;
+          active.forEach(w => { contribution[w.name] += w.rate * (t1 - t0); });
+          steps.push(`Day ${frac(t0)}–${frac(t1)}: ${label} (${frac(rate)} per day) → ${frac(seg)}; total so far ${frac(done)}`);
+        }
+      } else {
+        if (!(rate > 0)) throw Error('Nobody is left working, so the job never finishes.');
+        finish = t0 + (1 - done) / rate;
+        active.forEach(w => { contribution[w.name] += w.rate * (finish - t0); });
+        steps.push(`From day ${frac(t0)}: ${label} (${frac(rate)} per day); remaining ${frac(1 - done)} ÷ ${frac(rate)} = ${frac(finish - t0)} days → finishes on day ${frac(finish)}`);
+      }
+    }
+    T = finish;
+    o.methods.push(method('Timeline method', clean(T), [...steps, `Total time = ${frac(T)} days`]));
+  }
+  o.methods.push(notApplicable('LCM method', 'Variable schedules are handled exactly by the timeline/equation methods above.'));
+  o.finalAnswer = frac(T) + ' days';
+  o.numericAnswer = clean(T);
+  const maxC = Math.max(...Object.values(contribution));
+  o.visualization = { type: 'bars', title: 'Share of the job done by each worker', items: ws.map(w => ({ name: w.name, value: contribution[w.name] / maxC * 100, label: `${frac(contribution[w.name])} of job` })) };
+  o.explanation.en = ['Split the timeline wherever someone joins or leaves.', 'In each part, add the active workers’ daily rates and compute the work done.', 'Continue until the total reaches 1 (the whole job); the last part may be a fraction of a day.'];
+  o.explanation.ta = ['யாராவது சேரும் / விலகும் இடத்தில் காலவரிசையைப் பிரிக்கவும்.', 'ஒவ்வொரு பகுதியிலும் வேலை செய்பவர்களின் தினசரி வேலையைக் கூட்டி வேலை அளவைக் காண்க.', 'மொத்தம் 1 (முழு வேலை) ஆகும் வரை தொடரவும்; கடைசி பகுதி ஒரு நாளின் பகுதியாக இருக்கலாம்.'];
+  return o;
+}
+
+/* ---------- 9. equivalent groups (men / women / boys) ---------- */
+function group(p) {
+  const eq = p.equivalents, q = p.query, days = +p.days;
+  if (!Array.isArray(eq) || eq.length < 2 || !Array.isArray(q) || q.length < 1) throw Error('Give at least two equivalent groups and the groups to evaluate.');
+  if (eq.some(g => !g || !g.name || !(Number(g.count) > 0)) || !(days > 0)) throw Error('Each group needs a name and positive count, and days must be positive.');
+  checkNames(eq, 'group');
+  const find = name => eq.find(g => trim(g.name).toLowerCase() === trim(name).toLowerCase());
+  const used = q.map(x => {
+    const g = find(x && x.name || '');
+    if (!g || !(Number(x.count) > 0)) throw Error(`Unknown group or invalid count in the question: ${x && x.name}.`);
+    return { name: trim(g.name), count: +x.count, eqCount: +g.count };
+  });
+  const rate = used.reduce((s, u) => s + u.count / (u.eqCount * days), 0), ans = 1 / rate;
+  const o = base('Men · Women · Boys (equivalent workers)', p);
+
+  if (eq.every(g => Number.isInteger(+g.count))) {
+    const L = eq.map(g => +g.count).reduce(lcm, 1);
+    const perDay = used.reduce((s, u) => s + u.count * (L / u.eqCount), 0);
+    o.methods.push(method('Efficiency-unit method', clean(L * days / perDay), [
+      `${eq.map(g => `${g.count} ${trim(g.name)}`).join(' = ')} each finish the job in ${days} days`,
+      `Take LCM(${eq.map(g => g.count).join(', ')}) = ${L}; one ${trim(eq[0].name)} = ${L / eq[0].count} units/day` + eq.slice(1).map(g => `, one ${trim(g.name)} = ${L / g.count}`).join(''),
+      `Total work = ${L} × ${days} = ${L * days} units`,
+      ...used.map(u => `${u.count} ${u.name} = ${u.count} × ${L / u.eqCount} = ${u.count * (L / u.eqCount)} units/day`),
+      `Combined = ${perDay} units/day`,
+      `Time = ${L * days}/${perDay} = ${frac(ans)} days`]));
+  } else {
+    o.methods.push(notApplicable('Efficiency-unit method', 'Whole-number counts are needed for the unit model.'));
+  }
+  o.methods.push(method('Fraction method', clean(ans), [
+    ...used.map(u => `One ${u.name}: 1/(${u.eqCount} × ${days}) of the job per day`),
+    ...used.map(u => `${u.count} ${u.name}: ${u.count}/(${u.eqCount} × ${days}) = ${frac(u.count / (u.eqCount * days))} per day`),
+    `Combined = ${frac(rate)} per day`,
+    `Time = 1/${frac(rate)} = ${frac(ans)} days`]));
+  o.finalAnswer = frac(ans) + ' days';
+  o.numericAnswer = clean(ans);
+  o.visualization = { type: 'bars', title: 'Work per day by each group', items: used.map(u => ({ name: `${u.count} ${u.name}`, value: (u.count / (u.eqCount * days)) / rate * 100, label: `${frac(u.count / (u.eqCount * days))} / day` })) };
+  o.explanation.en = ['If 3 men = 5 women (same job, same time), their efficiencies are in the inverse ratio of the counts.', 'Convert every worker into the same efficiency unit.', 'Add the daily units of the new team and divide the total work by it.'];
+  o.explanation.ta = ['3 ஆண்கள் = 5 பெண்கள் எனில், அவர்களின் திறன் எண்ணிக்கையின் தலைகீழ் விகிதத்தில் இருக்கும்.', 'எல்லாரையும் ஒரே efficiency unit-ஆக மாற்று.', 'புதிய குழுவின் தினசரி units-ஐக் கூட்டி மொத்த வேலையை வகுக்கவும்.'];
+  return o;
+}
+
+/* ---------- 10. man-days / hours ---------- */
+function manDays(p) {
+  const b = p.base || {}, q = p.query || {};
+  const find = p.find === 'workers' ? 'workers' : 'days';
+  const h1 = isNum(b.hoursPerDay) ? +b.hoursPerDay : 1, h2 = isNum(q.hoursPerDay) ? +q.hoursPerDay : h1;
+  if (!(+b.workers > 0 && +b.days > 0 && h1 > 0 && h2 > 0)) throw Error('Base workers, days and hours must be positive.');
+  const manHours = b.workers * b.days * h1, o = base('Man-days / Man-hours', p);
+  let ans, unit, steps;
+  if (find === 'days') {
+    if (!(+q.workers > 0)) throw Error('New number of workers is required.');
+    ans = manHours / (q.workers * h2); unit = 'days';
+    steps = [`Total work = ${b.workers} × ${b.days}${h1 !== 1 ? ` × ${h1}` : ''} = ${clean(manHours)} man-${h1 !== 1 ? 'hours' : 'days'}`,
+      `Days = ${clean(manHours)} ÷ (${q.workers}${h2 !== 1 ? ` × ${h2}` : ''}) = ${frac(ans)} days`];
+    o.methods.push(method('Man-days method', clean(ans), steps, unit));
+    o.methods.push(method('Inverse proportion method', clean(ans), [
+      'Days ∝ 1/(workers × hours per day)',
+      `Days = ${b.days} × (${b.workers}/${q.workers})${h1 !== h2 ? ` × (${h1}/${h2})` : ''} = ${frac(ans)} days`], unit));
+    o.finalAnswer = frac(ans) + ' days';
+  } else {
+    if (!(+q.days > 0)) throw Error('Target days are required to find the number of workers.');
+    ans = manHours / (q.days * h2); unit = 'workers';
+    steps = [`Total work = ${clean(manHours)} man-${h1 !== 1 ? 'hours' : 'days'}`,
+      `Workers = ${clean(manHours)} ÷ (${q.days}${h2 !== 1 ? ` × ${h2}` : ''}) = ${frac(ans)}${Number.isInteger(clean(ans)) ? '' : ` → round up to ${Math.ceil(clean(ans))}`}`];
+    o.methods.push(method('Man-days method', clean(ans), steps, unit));
+    o.methods.push(notApplicable('Inverse proportion method', 'The man-days method is the direct method here.'));
+    o.finalAnswer = Number.isInteger(clean(ans)) ? `${frac(ans)} workers` : `${frac(ans)} workers (round up to ${Math.ceil(clean(ans))})`;
+  }
+  o.numericAnswer = clean(ans);
+  o.explanation.en = ['Total work = workers × days (× hours per day).', 'The same work with a different team: divide the total by the new workers (× hours).', 'More workers means fewer days: they are inversely proportional.'];
+  o.explanation.ta = ['மொத்த வேலை = ஆட்கள் × நாட்கள் (× நாளுக்கு மணி).', 'புதிய குழுவுக்கு: மொத்த வேலையை புதிய ஆட்களால் (× மணி) வகுக்கவும்.', 'ஆட்கள் அதிகம் என்றால் நாட்கள் குறைவு: இவை தலைகீழ் விகிதத்தில் இருக்கும்.'];
+  return o;
+}
+
+/* ---------- dispatcher ---------- */
+function dispatch(p) {
+  if (!p || typeof p !== 'object') throw Error('Invalid question extraction.');
+  switch (p.type) {
+    case 'combined_work': return combined(p);
+    case 'percentage_work': return percentage(p);
+    case 'partial_work': return partial(p);
+    case 'alternate_days': return alternate(p);
+    case 'efficiency_ratio': return efficiency(p);
+    case 'pipes_cisterns': return pipes(p);
+    case 'wages': return wages(p);
+    case 'join_leave': return joinLeave(p);
+    case 'group_work': return group(p);
+    case 'man_days': return manDays(p);
+    case 'unsupported': return { ok: false, unsupported: true, reason: p.reason || 'Unsupported question model.', missing: p.missing || '', closestTopic: p.closestTopic || '' };
+    default: throw Error(`Question model ${p.type} is not supported.`);
+  }
+}
+
+function solveQuestion(p) {
+  const o = dispatch(p);
+  if (o && o.ok) {
+    try { attachScenes(o, { frac, lcm, clean, gcd }); } catch (e) { o.sceneError = String(e.message || e); }
+  }
+  return o;
+}
+
+module.exports = { solveQuestion, frac, lcm };
+
+},
+"scenes": function (module, exports, require, __dirname) {
+'use strict';
+/*
+ * Builds "visual scenes" for every method of every question type.
+ * A scene = { title, blocks: [...] }. Block kinds (rendered by public/visual.js):
+ *   { k:'big',  t }                         heading line
+ *   { k:'cap',  t }                         caption
+ *   { k:'chips', items:[{t,hl}] }           number chips (e.g. multiples)
+ *   { k:'row',  cells:[{t,c,f,tick}], h }   segmented bar; c = colour class, f = flex width, tick = label under the cell
+ *   { k:'bars', items:[{t,pct,c}] }         horizontal comparison bars
+ *   { k:'eq',   lines:[{n,t,b}] }           numbered calculation lines (b = bold)
+ */
+
+const CL = ['A', 'B', 'C', 'D'];
+const trim = s => String(s).trim();
+const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+const segs = (n, t, c) => (n <= 24 ? Array.from({ length: n }, () => ({ t, c, f: 1 })) : [{ t: `${n} × ${t}`, c, f: 1 }]);
+const isOutlet = k => /^(out|leak|empty|waste|drain)/i.test(trim(k || ''));
+
+function attachScenes(o, H) {
+  const p = o.parsed || {};
+  const ctx = { one: 'day', unit: 'days', thing: 'job' };
+  let items = null;
+
+  if (p.type === 'combined_work') {
+    items = p.workers.map(w => ({ name: trim(w.name), days: +w.days, sign: 1 }));
+  } else if (p.type === 'percentage_work') {
+    items = p.workers.map(w => {
+      const pc = +w.percent, d = +w.days, r = pc / d, nm = trim(w.name);
+      return {
+        name: nm, days: 100 / r, sign: 1,
+        pctNote: `${nm}: ${pc}% ÷ ${d} days = ${H.frac(r)}% per day`,
+        fracNote: `${nm}: ${H.frac(pc / 100)} of the job in ${d} days → ${H.frac(pc / 100)} ÷ ${d} = ${H.frac(r / 100)} per day`
+      };
+    });
+  } else if (p.type === 'partial_work') {
+    let n, d;
+    if (typeof p.fraction === 'number') { n = p.fraction; d = 1; } else [n, d] = String(p.fraction || '').split('/').map(Number);
+    if (d === undefined) d = 1;
+    const days = +p.days, nm = trim(p.worker || 'Worker'), pc = n / d * 100;
+    items = [{
+      name: nm, days: days * d / n, sign: 1,
+      fracNote: `${nm}: ${H.frac(n)}/${d} of the job in ${days} days → (${H.frac(n)}/${d}) ÷ ${days} = ${H.frac(n / d / days)} per day`,
+      pctNote: `${nm}: ${H.frac(pc)}% in ${days} days → ${H.frac(pc)}% ÷ ${days} = ${H.frac(pc / days)}% per day`
+    }];
+  } else if (p.type === 'pipes_cisterns') {
+    Object.assign(ctx, { one: 'hour', unit: 'hours', thing: 'tank' });
+    items = p.pipes.map(x => ({ name: trim(x.name), days: +x.hours, sign: isOutlet(x.kind) ? -1 : 1 }));
+  } else if (p.type === 'group_work') {
+    items = p.query.map(q => {
+      const g = p.equivalents.find(e => trim(e.name).toLowerCase() === trim(q.name).toLowerCase());
+      return { name: `${q.count} ${trim(g.name)}`, days: (+g.count * +p.days) / +q.count, sign: 1 };
+    });
+  }
+
+  for (const m of o.methods) {
+    if (!m.applicable || m.scenes) continue;
+    let sc = null;
+    try {
+      if (items) {
+        const kind = /^(LCM|Efficiency-unit)/.test(m.name) ? 'lcm' : /^Fraction/.test(m.name) ? 'fraction' : /^Percentage/.test(m.name) ? 'percent' : null;
+        if (kind) sc = rateScenes(kind, items, ctx, H);
+      }
+      if (!sc && p.type === 'alternate_days') sc = altScenes(o, m, H);
+    } catch (e) { sc = null; }
+    m.scenes = sc || fallbackScenes(o, m);
+  }
+}
+
+/* ---------- rate-based problems: LCM / Fraction / Percentage walkthroughs ---------- */
+function rateScenes(kind, items, ctx, H) {
+  const { frac, lcm, clean, gcd } = H;
+  const { one, unit, thing } = ctx;
+  const net = items.reduce((s, x) => s + x.sign / x.days, 0);
+  if (!(Math.abs(net) > 1e-12)) return null;
+  const aNet = Math.abs(net), T = 1 / aNet;
+  const single = items.length === 1;
+  const allInt = items.every(x => Number.isInteger(x.days));
+  const cls = (x, i) => (x.sign < 0 ? 'R' : CL[i % 4]);
+  const maxD = Math.max(...items.map(x => x.days));
+  const verb = net < 0 ? 'empty' : thing === 'tank' ? 'fill' : 'finish';
+  const pos = items.map((x, i) => ({ x, i })).filter(e => e.x.sign > 0);
+  const neg = items.map((x, i) => ({ x, i })).filter(e => e.x.sign < 0);
+  const sg = (x, i) => (i === 0 ? (x.sign < 0 ? '−' : '') : (x.sign < 0 ? ' − ' : ' + '));
+
+  const daysRow = (cumFn, totalLabel) => {
+    const full = Math.floor(T + 1e-9), rem = clean(T - full), cells = [];
+    if (full <= 14) for (let d = 1; d <= full; d++) cells.push({ t: `${cap1(one)} ${d}`, c: 'A', f: 1, tick: cumFn(d) });
+    else cells.push({ t: `${full} full ${unit}`, c: 'A', f: full, tick: cumFn(full) });
+    if (rem > 1e-9) cells.push({ t: `${frac(rem)} ${one}`, c: 'R', f: rem, tick: totalLabel });
+    else cells[cells.length - 1].tick = totalLabel;
+    return { k: 'row', cells, h: 34 };
+  };
+
+  const checkBlocks = () => {
+    if (single || neg.length) return [{ k: 'cap', t: `Together it takes ${frac(T)} ${unit} to ${verb} the whole ${thing}.` }];
+    const mx = Math.max(maxD, T);
+    return [
+      { k: 'cap', t: `Time to ${verb} the whole ${thing}` },
+      { k: 'bars', items: [...items.map((x, i) => ({ t: `${x.name} alone: ${frac(x.days)} ${unit}`, pct: x.days / mx * 100, c: cls(x, i) })), { t: `Together: ${frac(T)} ${unit}`, pct: T / mx * 100, c: 'T' }] },
+      { k: 'cap', t: `${frac(T)} is less than ${items.map(x => frac(x.days)).join(' and ')}, so the answer is sensible.` }
+    ];
+  };
+
+  const stackRows = (valFn, textFn) => {
+    const out = [];
+    if (pos.length) out.push({ k: 'row', cells: pos.map(e => ({ t: textFn(e.x, e.i), c: cls(e.x, e.i), f: Math.abs(valFn(e.x, e.i)) })), h: 30 });
+    if (neg.length) out.push({ k: 'row', cells: neg.map(e => ({ t: textFn(e.x, e.i), c: 'R', f: Math.abs(valFn(e.x, e.i)) })), h: 30 });
+    return out;
+  };
+
+  /* ----- LCM ----- */
+  if (kind === 'lcm') {
+    if (!allInt) return null;
+    const L = items.map(x => x.days).reduce(lcm, 1);
+    const u = items.map(x => L / x.days);
+    const netU = items.reduce((s, x, i) => s + x.sign * u[i], 0), aN = Math.abs(netU);
+    const mult = d => {
+      const a = [];
+      for (let v = d, i = 0; v <= L && i < 7; v += d, i++) a.push(v);
+      const more = a[a.length - 1] < L;
+      return [...a.map(v => ({ t: String(v), hl: v === L })), ...(more ? [{ t: '…' }, { t: String(L), hl: true }] : [])];
+    };
+    const sc = [];
+    const s1 = [{ k: 'big', t: 'Smallest number every time divides into' }];
+    const seen = new Set();
+    items.forEach(x => {
+      if (seen.has(x.days)) return;
+      seen.add(x.days);
+      s1.push({ k: 'cap', t: `Multiples of ${x.days}` }, { k: 'chips', items: mult(x.days) });
+    });
+    s1.push({ k: 'cap', t: `First match is ${L}, so the whole ${thing} = ${L} units.` }, { k: 'row', cells: [{ t: `Whole ${thing} = ${L} units`, c: 'T', f: 1 }], h: 30 });
+    sc.push({ title: 'Find the LCM', blocks: s1 });
+
+    const s2 = [{ k: 'big', t: `Work per ${one} = ${L} ÷ time` }];
+    items.forEach((x, i) => {
+      s2.push({ k: 'cap', t: `${x.name}: ${L} ÷ ${x.days} = ${u[i]} units per ${one} (${x.days} ${unit} × ${u[i]} = ${L})` });
+      s2.push({ k: 'row', cells: segs(x.days, String(u[i]), cls(x, i)) });
+    });
+    sc.push({ title: 'Efficiency of each', blocks: s2 });
+
+    if (!single) {
+      sc.push({
+        title: 'Add efficiencies',
+        blocks: [
+          { k: 'big', t: `One ${one} together = ${items.map((x, i) => `${sg(x, i)}${u[i]}`).join('')} = ${netU} units` },
+          ...stackRows((x, i) => u[i], (x, i) => `${x.name} ${u[i]}`),
+          { k: 'row', cells: [{ t: `Net: ${aN} units per ${one}`, c: 'T', f: 1 }], h: 30 },
+          { k: 'cap', t: neg.length ? 'Inflow adds, outflow (red) takes away.' : `Together they do ${aN} units every ${one}.` }
+        ]
+      });
+    }
+    const full = Math.floor(T + 1e-9), done = full * aN, left = clean(L - done);
+    const lines = (Number.isInteger(clean(T)) || full === 0)
+      ? [{ t: `${L} ÷ ${aN} = ${frac(T)} ${unit}`, b: true }]
+      : [
+        { n: 1, t: `${full} full ${unit} = ${full} × ${aN} = ${done} units done` },
+        { n: 2, t: `Units left = ${L} − ${done} = ${left}` },
+        { n: 3, t: `${left} ÷ ${aN} = ${frac(left / aN)} of a ${one}` },
+        { n: 4, t: `Total = ${full} + ${frac(left / aN)} = ${frac(T)} ${unit}`, b: true }];
+    sc.push({
+      title: 'Divide to get time',
+      blocks: [
+        { k: 'big', t: `${L} ÷ ${aN} = ${frac(T)} ${unit}` },
+        { k: 'cap', t: `The ${L}-unit ${thing}, cut into ${one}s of ${aN} units each. Numbers below show units finished.` },
+        daysRow(d => String(aN * d), String(L)),
+        { k: 'eq', lines }
+      ]
+    });
+    sc.push({ title: 'Check', blocks: [{ k: 'big', t: 'Sense check' }, ...checkBlocks()] });
+    return sc;
+  }
+
+  /* ----- Fraction ----- */
+  if (kind === 'fraction') {
+    const sc = [];
+    sc.push({ title: 'The whole is 1', blocks: [{ k: 'big', t: `Take the whole ${thing} as 1` }, { k: 'cap', t: 'Every amount of work is a fraction of this one whole.' }, { k: 'row', cells: [{ t: `Whole ${thing} = 1`, c: 'T', f: 1 }], h: 30 }] });
+
+    const s2 = [{ k: 'big', t: `Work in one ${one} = 1 ÷ time` }];
+    items.forEach((x, i) => {
+      s2.push({ k: 'cap', t: x.fracNote || `${x.name}: 1 ÷ ${frac(x.days)} = 1/${frac(x.days)} per ${one}${x.sign < 0 ? ' (removes work)' : ''}` });
+      const d = x.days;
+      s2.push({ k: 'row', cells: Number.isInteger(d) ? segs(d, `1/${d}`, cls(x, i)) : (d > 1 ? [{ t: `1 ${one} = ${frac(1 / d)}`, c: cls(x, i), f: 1 }, { t: 'rest', c: 'N', f: d - 1 }] : [{ t: `1 ${one} = ${frac(1 / d)}`, c: cls(x, i), f: 1 }]) });
+    });
+    sc.push({ title: 'One day of work', blocks: s2 });
+
+    let L = null, k = null, netN = null, n = null, dd = null;
+    if (allInt) {
+      L = items.map(x => x.days).reduce(lcm, 1);
+      k = items.map(x => L / x.days);
+      netN = items.reduce((s, x, i) => s + x.sign * k[i], 0);
+      const g = gcd(Math.abs(netN), L);
+      n = Math.abs(netN) / g; dd = L / g;
+    }
+    if (allInt && !single) {
+      sc.push({
+        title: 'Common denominator',
+        blocks: [
+          { k: 'big', t: `Make the denominators equal (LCM = ${L})` },
+          { k: 'eq', lines: items.map((x, i) => ({ n: i + 1, t: `${x.name}: 1/${x.days} = (1 × ${k[i]})/(${x.days} × ${k[i]}) = ${k[i]}/${L}` })) }
+        ]
+      });
+    }
+    if (!single) {
+      const addLines = allInt
+        ? [{ n: 1, t: `${items.map((x, i) => `${sg(x, i)}${k[i]}/${L}`).join('')} = (${items.map((x, i) => `${sg(x, i)}${k[i]}`).join('')})/${L} = ${Math.abs(netN)}/${L}` },
+          ...(gcd(Math.abs(netN), L) > 1 ? [{ n: 2, t: `Simplify: ${Math.abs(netN)}/${L} = ${n}/${dd}`, b: true }] : [])]
+        : [{ n: 1, t: `${items.map((x, i) => `${sg(x, i)}${frac(1 / x.days)}`).join('')} = ${frac(aNet)}`, b: true }];
+      sc.push({
+        title: 'Add the fractions',
+        blocks: [
+          { k: 'big', t: `One ${one} together = ${allInt ? `${n}/${dd}` : frac(aNet)}` },
+          ...(allInt ? stackRows((x, i) => k[i], (x, i) => `${x.name} ${k[i]}/${L}`) : []),
+          { k: 'row', cells: [{ t: `Net: ${allInt ? `${n}/${dd}` : frac(aNet)} per ${one}`, c: 'T', f: 1 }], h: 30 },
+          { k: 'eq', lines: addLines }
+        ]
+      });
+    }
+    const rateTxt = allInt ? `${n}/${dd}` : frac(aNet);
+    sc.push({
+      title: 'Flip to get time',
+      blocks: [
+        { k: 'big', t: `Time = 1 ÷ (${rateTxt}) = ${frac(T)} ${unit}` },
+        { k: 'cap', t: `The whole ${thing} (1) cut into ${one}s of ${rateTxt} each. Numbers below show the fraction finished.` },
+        daysRow(d => frac(aNet * d), '1'),
+        { k: 'eq', lines: [{ n: 1, t: `Dividing by a fraction = multiplying by its flip: 1 ÷ (${rateTxt})${allInt ? ` = ${dd}/${n}` : ''} = ${frac(T)} ${unit}`, b: true }] }
+      ]
+    });
+    sc.push({ title: 'Check', blocks: [{ k: 'big', t: `Check: ${frac(T)} × ${rateTxt} = 1 whole ${thing} ✓` }, ...checkBlocks()] });
+    return sc;
+  }
+
+  /* ----- Percentage ----- */
+  const pct = items.map(x => 100 / x.days);
+  const pt = v => `${frac(v)}%`;
+  const sum = 100 * aNet;
+  const sc = [];
+  sc.push({ title: 'The whole is 100%', blocks: [{ k: 'big', t: `Take the whole ${thing} as 100%` }, { k: 'cap', t: 'Every amount of work is a percentage of this whole.' }, { k: 'row', cells: [{ t: `Whole ${thing} = 100%`, c: 'T', f: 1 }], h: 30 }] });
+
+  const s2 = [{ k: 'big', t: `Percent per ${one} = 100% ÷ time` }];
+  items.forEach((x, i) => {
+    s2.push({ k: 'cap', t: x.pctNote || `${x.name}: 100% ÷ ${frac(x.days)} ${unit} = ${pt(pct[i])} per ${one}${x.sign < 0 ? ' (removes work)' : ''}` });
+    const d = x.days;
+    s2.push({ k: 'row', cells: Number.isInteger(d) ? segs(d, pt(pct[i]), cls(x, i)) : (d > 1 ? [{ t: `1 ${one} = ${pt(pct[i])}`, c: cls(x, i), f: 1 }, { t: 'rest', c: 'N', f: d - 1 }] : [{ t: `1 ${one} = ${pt(pct[i])}`, c: cls(x, i), f: 1 }]) });
+  });
+  sc.push({ title: 'Percent per day', blocks: s2 });
+
+  if (!single) {
+    sc.push({
+      title: 'Add the percentages',
+      blocks: [
+        { k: 'big', t: `One ${one} together = ${items.map((x, i) => `${sg(x, i)}${pt(pct[i])}`).join('')} = ${pt(sum)}` },
+        ...stackRows((x, i) => pct[i], (x, i) => `${x.name} ${pt(pct[i])}`),
+        { k: 'row', cells: [{ t: `Net: ${pt(sum)} per ${one}`, c: 'T', f: 1 }], h: 30 }
+      ]
+    });
+  }
+  sc.push({
+    title: 'Divide to get time',
+    blocks: [
+      { k: 'big', t: `100% ÷ ${pt(sum)} = ${frac(T)} ${unit}` },
+      { k: 'cap', t: `The whole ${thing} (100%) cut into ${one}s of ${pt(sum)} each. Numbers below show the percentage finished.` },
+      daysRow(d => pt(clean(sum * d)), '100%'),
+      { k: 'eq', lines: [{ n: 1, t: `Time = 100% ÷ ${pt(sum)} = ${frac(T)} ${unit}`, b: true }] }
+    ]
+  });
+  sc.push({ title: 'Check', blocks: [{ k: 'big', t: `Check: ${frac(T)} × ${pt(sum)} = 100% ✓` }, ...checkBlocks()] });
+  return sc;
+}
+
+/* ---------- alternate-day timeline ---------- */
+function altScenes(o, m, H) {
+  const rows = o.visualization && o.visualization.rows;
+  if (!rows || !rows.length) return null;
+  const { frac, clean, lcm } = H, p = o.parsed;
+  const days = p.workers.map(w => +w.days);
+  const order = [...new Set(rows.map(r => r.worker))];
+  const clsOf = n => CL[order.indexOf(n) % 4];
+  const mode = /^LCM/.test(m.name) ? 'lcm' : /^Percentage/.test(m.name) ? 'percent' : 'fraction';
+  const L = days.every(Number.isInteger) ? days.reduce(lcm, 1) : 1;
+  const work = r => (mode === 'lcm' ? String(clean(r.work * L)) : mode === 'percent' ? `${clean(r.work * 100)}%` : frac(r.work));
+  const cum = r => (mode === 'lcm' ? String(clean(r.cumulative * L)) : mode === 'percent' ? `${clean(r.cumulative * 100)}%` : frac(r.cumulative));
+  const shown = rows.slice(0, 14), more = rows.length - shown.length;
+  const tail = more > 0 ? [{ t: `… +${more} more`, c: 'N', f: 2, tick: '' }] : [];
+
+  const last = rows[rows.length - 1];
+  const w = p.workers.find(x => trim(x.name) === last.worker);
+  const partial = clean(last.work * (+w.days));
+  const whole = mode === 'lcm' ? `${L} units` : mode === 'percent' ? '100%' : '1';
+  return [
+    { title: 'Who works when', blocks: [{ k: 'big', t: 'The workers take turns, one day each' }, { k: 'row', cells: [...shown.map(r => ({ t: r.worker, c: clsOf(r.worker), f: 1, tick: `Day ${r.day}` })), ...tail], h: 34 }] },
+    { title: 'Work each day', blocks: [{ k: 'big', t: `Whole job = ${whole}` }, { k: 'cap', t: 'Each box shows the work done that day; the number below is the running total.' }, { k: 'row', cells: [...shown.map(r => ({ t: work(r), c: clsOf(r.worker), f: 1, tick: cum(r) })), ...tail], h: 34 }] },
+    {
+      title: 'Finish',
+      blocks: [
+        { k: 'big', t: `Total = ${frac(o.numericAnswer)} days` },
+        {
+          k: 'eq', lines: [
+            { n: 1, t: `Full days before the last one = ${rows.length - 1}` },
+            { n: 2, t: `Last day (${last.worker}) needs only ${work(last)} of the work` },
+            { n: 3, t: partial >= 1 - 1e-9 ? 'That is a full day.' : `That is ${frac(partial)} of a day` },
+            { n: 4, t: `Total = ${rows.length - 1} + ${frac(partial)} = ${frac(o.numericAnswer)} days`, b: true }]
+        }
+      ]
+    }
+  ];
+}
+
+/* ---------- fallback: any method gets a step-by-step player ---------- */
+function fallbackScenes(o, m) {
+  const sc = [];
+  const v = o.visualization;
+  if (v && v.type === 'bars' && v.items && v.items.length) {
+    const mx = Math.max(...v.items.map(i => i.value)) || 1;
+    sc.push({ title: 'Overview', blocks: [{ k: 'big', t: v.title || 'Overview' }, { k: 'bars', items: v.items.map((it, i) => ({ t: `${it.name}: ${it.label}`, pct: it.value / mx * 100, c: CL[i % 4] })) }] });
+  }
+  const steps = m.steps || [];
+  for (let i = 0; i < steps.length; i += 3) {
+    sc.push({ title: `Steps ${i + 1}–${Math.min(i + 3, steps.length)}`, blocks: [{ k: 'eq', lines: steps.slice(i, i + 3).map((t, j) => ({ n: i + j + 1, t })) }] });
+  }
+  return sc.length ? sc : null;
+}
+
+module.exports = { attachScenes };
+
+},
+"formulas": function (module, exports, require, __dirname) {
+'use strict';
+/*
+ * Formula boxes + your own shortcuts.
+ *  - BUILTIN: formulas shown for every question type (with the question's own numbers worked in).
+ *  - Custom formulas (data/formulas.json): text notes, and optionally a calculating expression
+ *    that is evaluated with a SAFE parser (no eval) and compared with the main solver's answer.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const { frac } = require('./solver');
+
+const TYPES = {
+  combined_work: 'Combined work',
+  percentage_work: 'Percentage work',
+  partial_work: 'Fraction of work',
+  alternate_days: 'Alternate days',
+  efficiency_ratio: 'Efficiency ratio',
+  pipes_cisterns: 'Pipes & cisterns',
+  wages: 'Wages',
+  join_leave: 'Joining & leaving',
+  group_work: 'Men, women & children',
+  man_days: 'Men × days × hours'
+};
+
+const VARS_HELP = {
+  combined_work: 'a, b, c … = days each worker takes alone (in question order); n = number of workers',
+  percentage_work: 'a, b, c … = days given for each worker; pa, pb, pc … = percent each completes; n = workers',
+  partial_work: 'f = fraction completed (e.g. 17/27 → 0.6296); num, den = top and bottom; d = days taken',
+  alternate_days: 'a, b = days each worker takes alone (question order); n = 2',
+  efficiency_ratio: 'r1, r2 … = ratio values (question order); days = combined days; n = number of workers',
+  pipes_cisterns: 'i1, i2 … = hours for each inlet pipe; o1, o2 … = hours for each outlet/leak; ni, no = counts',
+  wages: 'a, b, c … = days each worker takes alone; total = total wages; n = workers',
+  join_leave: 'a, b, c … = days each worker takes alone (question order); n = workers',
+  group_work: 'c1, c2 … = counts in the equivalence (3 men = 5 women → c1=3, c2=5); d = days; q1, q2 … = counts in the question (same order as c)',
+  man_days: 'm1, d1, h1 = men, days, hours/day in the first case; m2, h2, d2 = men, hours/day, days in the second case'
+};
+
+/* ---------- small helpers ---------- */
+const clean = n => (Math.abs(n) < 1e-10 ? 0 : Number(n.toFixed(10)));
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+const trim = s => String(s == null ? '' : s).trim();
+const isOutlet = k => /^(out|leak|empty|waste|drain)/i.test(trim(k));
+const L8 = 'abcdefgh';
+
+/* ---------- safe expression parser (no eval) ---------- */
+const FUNCS = {
+  min: Math.min, max: Math.max, abs: Math.abs, sqrt: Math.sqrt, round: Math.round, floor: Math.floor, ceil: Math.ceil,
+  gcd: (a, b) => gcd(a, b), lcm: (a, b) => lcm(a, b)
+};
+
+function tokenize(src) {
+  const s = String(src).replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/·/g, '*');
+  if (s.length > 300) throw Error('Expression is too long (max 300 characters).');
+  const out = [];
+  let i = 0;
+  while (i < s.length) {
+    if (/\s/.test(s[i])) { i++; continue; }
+    const rest = s.slice(i);
+    let m = /^(\d+\.?\d*|\.\d+)/.exec(rest);
+    if (m) { out.push({ t: 'num', s: m[1], v: parseFloat(m[1]) }); i += m[1].length; continue; }
+    m = /^[A-Za-z_][A-Za-z_0-9]*/.exec(rest);
+    if (m) { out.push({ t: 'id', s: m[0] }); i += m[0].length; continue; }
+    m = /^(\*\*|&&|\|\||==|!=|<=|>=|[-+*/^(),<>!])/.exec(rest);
+    if (m) { out.push({ t: 'op', s: m[1] === '**' ? '^' : m[1] }); i += m[1].length; continue; }
+    throw Error(`Unexpected character "${s[i]}" in the expression.`);
+  }
+  if (out.length > 200) throw Error('Expression has too many parts.');
+  return out;
+}
+
+// resolve(name) -> number. lenient = syntax check only (no math errors).
+function evaluate(src, resolve, lenient = false) {
+  const tokens = tokenize(src);
+  if (!tokens.length) throw Error('Expression is empty.');
+  let i = 0;
+  const isOp = s => tokens[i] && tokens[i].t === 'op' && tokens[i].s === s;
+  const expect = s => {
+    if (!isOp(s)) throw Error(`Expected "${s}"` + (tokens[i] ? ` but found "${tokens[i].s}"` : ' at the end of the expression'));
+    i++;
+  };
+  function or() { let v = and(); while (isOp('||')) { i++; const r = and(); v = (v || r) ? 1 : 0; } return v; }
+  function and() { let v = cmp(); while (isOp('&&')) { i++; const r = cmp(); v = (v && r) ? 1 : 0; } return v; }
+  function cmp() {
+    const v = add();
+    for (const o of ['==', '!=', '<=', '>=', '<', '>']) {
+      if (isOp(o)) {
+        i++;
+        const r = add(), eq = Math.abs(v - r) < 1e-9;
+        if (o === '==') return +eq;
+        if (o === '!=') return +!eq;
+        if (o === '<=') return +(v < r || eq);
+        if (o === '>=') return +(v > r || eq);
+        if (o === '<') return +(v < r && !eq);
+        return +(v > r && !eq);
+      }
+    }
+    return v;
+  }
+  function add() {
+    let v = mul();
+    while (isOp('+') || isOp('-')) { const o = tokens[i++].s; const r = mul(); v = o === '+' ? v + r : v - r; }
+    return v;
+  }
+  function mul() {
+    let v = pow();
+    while (isOp('*') || isOp('/')) {
+      const o = tokens[i++].s, r = pow();
+      if (o === '*') v *= r;
+      else if (r === 0) { if (lenient) v = NaN; else throw Error('Division by zero.'); } else v /= r;
+    }
+    return v;
+  }
+  function pow() { const v = unary(); if (isOp('^')) { i++; return Math.pow(v, pow()); } return v; }
+  function unary() {
+    if (isOp('-')) { i++; return -unary(); }
+    if (isOp('+')) { i++; return unary(); }
+    if (isOp('!')) { i++; return +!unary(); }
+    return primary();
+  }
+  function primary() {
+    const t = tokens[i];
+    if (!t) throw Error('The expression ended too early.');
+    if (t.t === 'num') { i++; return t.v; }
+    if (t.t === 'id') {
+      i++;
+      if (isOp('(')) {
+        i++;
+        if (!Object.prototype.hasOwnProperty.call(FUNCS, t.s)) throw Error(`Unknown function "${t.s}". Allowed: ${Object.keys(FUNCS).join(', ')}.`);
+        const args = [];
+        if (!isOp(')')) { args.push(or()); while (isOp(',')) { i++; args.push(or()); } }
+        expect(')');
+        if (args.length < 1 || args.length > 8) throw Error(`Wrong number of arguments for ${t.s}().`);
+        return FUNCS[t.s](...args);
+      }
+      return resolve(t.s);
+    }
+    if (isOp('(')) { i++; const v = or(); expect(')'); return v; }
+    throw Error(`Unexpected "${t.s}" in the expression.`);
+  }
+  const value = or();
+  if (i < tokens.length) throw Error(`Unexpected "${tokens[i].s}" in the expression.`);
+  if (!lenient && !Number.isFinite(value)) throw Error('The result is not a finite number (division by zero?).');
+  return { value, tokens };
+}
+
+// Syntax check with throw-away variable values.
+function checkSyntax(expr) {
+  const seen = new Map(), primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
+  evaluate(expr, name => { if (!seen.has(name)) seen.set(name, primes[seen.size % primes.length]); return seen.get(name); }, true);
+}
+
+function substitute(tokens, resolve) {
+  const parts = tokens.map((t, i) => {
+    if (t.t === 'id' && !(tokens[i + 1] && tokens[i + 1].s === '(')) {
+      const v = clean(resolve(t.s));
+      return v < 0 ? `(${v})` : String(v);
+    }
+    return t.s;
+  });
+  return parts.join(' ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/([a-z]+) \(/g, '$1(').replace(/\s+,/g, ',');
+}
+
+/* ---------- variables available to custom expressions ---------- */
+function varsFor(p) {
+  const v = {};
+  const letters = arr => arr.forEach((x, i) => { if (i < 8) v[L8[i]] = +x; });
+  switch (p.type) {
+    case 'combined_work': case 'alternate_days': case 'wages': case 'join_leave':
+      letters(p.workers.map(w => w.days)); v.n = p.workers.length;
+      if (p.type === 'wages') v.total = +p.total;
+      break;
+    case 'percentage_work':
+      letters(p.workers.map(w => w.days)); v.n = p.workers.length;
+      p.workers.forEach((w, i) => { if (i < 8) v['p' + L8[i]] = +w.percent; });
+      break;
+    case 'partial_work': {
+      let n, d;
+      if (typeof p.fraction === 'number') { n = p.fraction; d = 1; } else [n, d] = String(p.fraction || '').split('/').map(Number);
+      if (d === undefined) d = 1;
+      Object.assign(v, { f: n / d, num: n, den: d, d: +p.days });
+      break;
+    }
+    case 'efficiency_ratio': {
+      const names = Object.keys(p.ratio || {});
+      names.forEach((k, i) => { v['r' + (i + 1)] = +p.ratio[k]; });
+      v.days = +p.combinedDays; v.n = names.length;
+      break;
+    }
+    case 'pipes_cisterns': {
+      let ni = 0, no = 0;
+      p.pipes.forEach(x => { if (isOutlet(x.kind)) v['o' + (++no)] = +x.hours; else v['i' + (++ni)] = +x.hours; });
+      v.ni = ni; v.no = no;
+      break;
+    }
+    case 'group_work': {
+      p.equivalents.forEach((g, i) => { v['c' + (i + 1)] = +g.count; v['q' + (i + 1)] = 0; });
+      v.d = +p.days;
+      p.query.forEach(q => {
+        const idx = p.equivalents.findIndex(g => trim(g.name).toLowerCase() === trim(q.name).toLowerCase());
+        if (idx >= 0) v['q' + (idx + 1)] = +q.count;
+      });
+      break;
+    }
+    case 'man_days': {
+      const b = p.base || {}, q = p.query || {};
+      const h1 = b.hoursPerDay != null && b.hoursPerDay !== '' ? +b.hoursPerDay : 1;
+      Object.assign(v, { m1: +b.workers, d1: +b.days, h1, m2: +q.workers, h2: q.hoursPerDay != null && q.hoursPerDay !== '' ? +q.hoursPerDay : h1, d2: +q.days });
+      break;
+    }
+    default: break;
+  }
+  return v;
+}
+
+/* ---------- built-in formulas ---------- */
+const days = p => p.workers.map(w => +w.days);
+const BUILTIN = {
+  combined_work: [
+    { title: 'One-day work', formula: 'One-day work = 1 ÷ time taken', when: 'The whole job is 1. A worker who takes d days does 1/d of the job each day.',
+      worked: p => p.workers.map(w => `${trim(w.name)}: 1 ÷ ${w.days} = ${frac(1 / w.days)}`).join(' · ') },
+    { title: 'Working together', formula: 'Time together = 1 ÷ (1/a + 1/b + 1/c + …)', when: 'Everyone works at the same time until the job is finished.',
+      worked: (p, o) => `1 ÷ (${days(p).map(d => `1/${d}`).join(' + ')}) = ${frac(o.numericAnswer)} days` },
+    { title: 'Two-worker shortcut', formula: 'Time together = (a × b) ÷ (a + b)', when: 'Exactly two workers working together.', only: p => p.workers.length === 2,
+      worked: p => { const [a, b] = days(p); return `(${a} × ${b}) ÷ (${a} + ${b}) = ${frac(a * b)} ÷ ${frac(a + b)} = ${frac(a * b / (a + b))} days`; } },
+    { title: 'Efficiency is inverse to time', formula: 'Efficiency ∝ 1 ÷ time, so A : B = b : a', when: 'The faster worker takes fewer days.', only: p => p.workers.length === 2,
+      worked: p => { const [a, b] = days(p); if (!(Number.isInteger(a) && Number.isInteger(b))) return null; const g = gcd(a, b); return `${trim(p.workers[0].name)} : ${trim(p.workers[1].name)} = ${b} : ${a} = ${b / g} : ${a / g}`; } },
+    { title: 'LCM method', formula: 'Total work = LCM of the times; efficiency = total ÷ time', when: 'Use when all the times are whole numbers.',
+      worked: p => { const d = days(p); if (!d.every(Number.isInteger)) return null; const L = d.reduce(lcm, 1); return `LCM = ${L}; ` + p.workers.map(w => `${trim(w.name)} = ${L} ÷ ${w.days} = ${L / w.days}`).join(', ') + ' units per day'; } }
+  ],
+  percentage_work: [
+    { title: 'Percent per day', formula: '% per day = % completed ÷ days taken', when: 'Each worker is given as "x% of the job in d days".',
+      worked: p => p.workers.map(w => `${trim(w.name)}: ${w.percent}% ÷ ${w.days} = ${frac(w.percent / w.days)}% per day`).join(' · ') },
+    { title: 'Time together', formula: 'Time = 100 ÷ (sum of % per day)', when: 'The whole job is 100%.',
+      worked: (p, o) => `100 ÷ (${p.workers.map(w => frac(w.percent / w.days)).join(' + ')}) = ${frac(o.numericAnswer)} days` }
+  ],
+  partial_work: [
+    { title: 'Full time', formula: 'Full time = days taken ÷ fraction completed', when: 'A worker does part of the job in a known time at a steady pace.',
+      worked: (p, o) => `${p.days} ÷ (${p.fraction}) = ${frac(o.numericAnswer)} days` },
+    { title: 'Remaining work', formula: 'Remaining = 1 − fraction completed', when: 'Use it to find what is left after some work is done.',
+      worked: p => { const v = varsFor(p); return `1 − ${frac(v.f)} = ${frac(1 - v.f)}`; } }
+  ],
+  alternate_days: [
+    { title: 'Work in a 2-day cycle', formula: 'Cycle work = 1/a + 1/b', when: 'Two workers take turns, one day each.',
+      worked: p => { const [a, b] = days(p); return `1/${a} + 1/${b} = ${frac(1 / a + 1 / b)} per 2 days`; } },
+    { title: 'Count full cycles first', formula: 'Full cycles = whole part of (work needed ÷ cycle work)', when: 'Then see who works on the leftover part. The last day is only the fraction of a day that is needed.', worked: null }
+  ],
+  efficiency_ratio: [
+    { title: 'Total work', formula: 'Total work = (sum of the ratio) × combined days', when: 'Efficiencies are given as a ratio and the combined time is known.',
+      worked: (p, o) => { const r = Object.values(p.ratio).map(Number); return `${r.join(' + ')} = ${r.reduce((s, x) => s + x, 0)}; × ${p.combinedDays} = ${frac(o.numericAnswer)} units`; } },
+    { title: 'Time taken alone', formula: 'Time alone = total work ÷ own efficiency', when: 'Divide the total units by the units the worker does per day.',
+      worked: (p, o) => Object.keys(p.ratio).map(k => `${k}: ${frac(o.numericAnswer)} ÷ ${p.ratio[k]} = ${frac(o.numericAnswer / p.ratio[k])} days`).join(' · ') }
+  ],
+  pipes_cisterns: [
+    { title: 'Net flow per hour', formula: 'Net per hour = Σ(1 ÷ inlet time) − Σ(1 ÷ outlet time)', when: 'Inlets add water; outlets and leaks take it away.',
+      worked: p => p.pipes.map(x => `${isOutlet(x.kind) ? '−' : '+'}1/${x.hours}`).join(' ') },
+    { title: 'Time to fill / empty', formula: 'Time = 1 ÷ |net per hour|', when: 'If net is positive the tank fills; if negative it empties; if 0 it never changes.',
+      worked: (p, o) => (o.numericAnswer == null ? null : `1 ÷ |net| = ${frac(o.numericAnswer)} hours`) },
+    { title: 'One inlet and one outlet', formula: 'Time = (a × b) ÷ (b − a)   (inlet a hours, outlet b hours, b > a)', when: 'If a > b the outlet wins and the tank empties in (a × b) ÷ (a − b).',
+      only: p => p.pipes.length === 2 && p.pipes.filter(x => isOutlet(x.kind)).length === 1,
+      worked: p => { const i = p.pipes.find(x => !isOutlet(x.kind)), q = p.pipes.find(x => isOutlet(x.kind)); if (!i) return null; const a = +i.hours, b = +q.hours; return a === b ? 'a = b, so it never fills.' : `(${a} × ${b}) ÷ |${b} − ${a}| = ${frac(a * b / Math.abs(b - a))} hours`; } }
+  ],
+  wages: [
+    { title: 'Share of the wages', formula: 'Share = total wages × (own work ÷ total work)', when: 'Wages are shared in proportion to the work each person actually did.', worked: (p, o) => o.finalAnswer },
+    { title: 'Same time worked', formula: 'Wages ∝ efficiency = 1/a : 1/b = b : a', when: 'Everyone works for the same number of days.', only: p => p.workers.length === 2,
+      worked: p => { const [a, b] = days(p); if (!(Number.isInteger(a) && Number.isInteger(b))) return null; const g = gcd(a, b); return `${b / g} : ${a / g}`; } }
+  ],
+  join_leave: [
+    { title: 'Total work equation', formula: 'Σ (one-day work × days worked) = 1', when: 'Add what each worker does for as long as they were present until the sum reaches 1.', worked: null },
+    { title: 'Leaves x days before the end', formula: '(T − x) ÷ a + T ÷ b = 1', when: 'T = total days. The worker with time a stops x days before the end; the other (time b) works all T days.', worked: null }
+  ],
+  group_work: [
+    { title: 'Equivalent workers', formula: 'If 3 men = 5 women (same job, same time), then 1 man : 1 woman = 5 : 3', when: 'Efficiency is inverse to the counts.',
+      worked: p => p.equivalents.map(g => `${g.count} ${trim(g.name)}`).join(' = ') },
+    { title: 'Convert, add, divide', formula: 'Time = total work ÷ combined daily work', when: 'Turn everyone into one efficiency unit, add them, divide the total work.', worked: (p, o) => `Answer: ${o.finalAnswer}` }
+  ],
+  man_days: [
+    { title: 'Man-days', formula: 'Total work = men × days (× hours per day)', when: 'Same work, same efficiency for every worker.',
+      worked: p => { const v = varsFor(p); return `${v.m1} × ${v.d1}${v.h1 !== 1 ? ` × ${v.h1}` : ''} = ${frac(v.m1 * v.d1 * v.h1)}`; } },
+    { title: 'Same work, different team', formula: 'M₁ × D₁ × H₁ = M₂ × D₂ × H₂', when: 'More men or more hours means fewer days (inverse proportion).', worked: (p, o) => `Answer: ${o.finalAnswer}` }
+  ]
+};
+
+function builtinFor(o) {
+  const list = BUILTIN[o.parsed.type] || [];
+  return list.filter(f => !f.only || safe(() => f.only(o.parsed))).map(f => {
+    let worked = null;
+    if (f.worked) worked = safe(() => f.worked(o.parsed, o));
+    return { title: f.title, formula: f.formula, when: f.when, worked: worked || null };
+  });
+}
+function safe(fn) { try { return fn(); } catch { return null; } }
+
+/* ---------- custom formulas: apply to a solved question ---------- */
+function applyFormulas(o, custom = []) {
+  if (!o || !o.ok || !o.parsed) return o;
+  const p = o.parsed;
+  o.formulas = { builtin: builtinFor(o), custom: [] };
+  const vars = safe(() => varsFor(p)) || {};
+  const resolve = name => {
+    if (!Object.prototype.hasOwnProperty.call(vars, name)) throw Error(`Unknown variable "${name}". Available for this question: ${Object.keys(vars).join(', ') || 'none'}.`);
+    return vars[name];
+  };
+  const unit = (o.methods.find(m => m.applicable && m.unit) || {}).unit || '';
+
+  for (const f of custom) {
+    const types = f.types || [];
+    if (!types.includes(p.type) && !types.includes('*')) continue;
+    const entry = { id: f.id, title: f.title, formula: f.formula || f.expr || '', when: f.when || '', example: f.example || '', source: f.source || null, expr: f.expr || '', status: 'info', message: '', calc: '' };
+    if (f.expr) {
+      try {
+        if (f.condition && evaluate(f.condition, resolve).value === 0) {
+          entry.status = 'skipped';
+          entry.message = `Condition not met for this question: ${f.condition}`;
+        } else {
+          const r = evaluate(f.expr, resolve);
+          const sub = substitute(r.tokens, resolve);
+          entry.calc = `${sub} = ${frac(r.value)}${unit ? ' ' + unit : ''}`;
+          const main = o.numericAnswer;
+          const comparable = f.compare !== false && typeof main === 'number';
+          const ok = comparable && Math.abs(r.value - main) <= 1e-6 * Math.max(1, Math.abs(main));
+          entry.status = comparable ? (ok ? 'ok' : 'mismatch') : 'info';
+          entry.value = clean(r.value);
+          if (comparable) entry.message = ok ? 'Matches the main solver.' : `Main solver says ${frac(main)}, this shortcut gives ${frac(r.value)} — it does not apply to this question, or the formula needs a condition.`;
+          pushShortcutMethod(o, f, entry, r, resolve, sub, unit, comparable ? ok : null);
+        }
+      } catch (e) {
+        entry.status = 'error';
+        entry.message = e.message;
+      }
+    }
+    o.formulas.custom.push(entry);
+  }
+  return o;
+}
+
+function pushShortcutMethod(o, f, entry, r, resolve, sub, unit, ok) {
+  const used = [...new Set(r.tokens.filter((t, i) => t.t === 'id' && !(r.tokens[i + 1] && r.tokens[i + 1].s === '(')).map(t => t.s))];
+  const varLines = used.map(n => `${n} = ${clean(resolve(n))}`);
+  const main = o.numericAnswer;
+  const badge = ok === null ? '' : ok ? '✓ matches the main answer' : `⚠ differs from the main answer (${frac(main)})`;
+  const steps = [
+    `Formula: ${f.formula || f.expr}`,
+    `Expression: ${f.expr}`,
+    ...(varLines.length ? [`Numbers from your question: ${varLines.join(', ')}`] : []),
+    `Put the numbers in: ${sub}`,
+    `Result = ${frac(r.value)}${unit ? ' ' + unit : ''}`
+  ];
+  if (ok !== null) steps.push(ok ? `Main solver answer: ${frac(main)}${unit ? ' ' + unit : ''} → the shortcut agrees ✓` : `Main solver answer: ${frac(main)} → the shortcut disagrees ⚠. Check its "when it works" note or add a condition.`);
+  const scenes = [
+    { title: 'The shortcut', blocks: [{ k: 'big', t: f.title }, { k: 'cap', t: f.formula || f.expr }, ...(varLines.length ? [{ k: 'eq', lines: varLines.map((t, i) => ({ n: i + 1, t })) }] : [])] },
+    { title: 'Put the numbers in', blocks: [{ k: 'big', t: sub }, { k: 'eq', lines: [{ n: 1, t: `${sub} = ${frac(r.value)}${unit ? ' ' + unit : ''}`, b: true }] }] }
+  ];
+  if (typeof main === 'number') {
+    const mx = Math.max(Math.abs(main), Math.abs(r.value)) || 1;
+    scenes.push({ title: 'Compare', blocks: [{ k: 'big', t: 'Shortcut vs main solver' }, { k: 'bars', items: [{ t: `Shortcut: ${frac(r.value)}`, pct: Math.abs(r.value) / mx * 100, c: 'T' }, { t: `Main solver: ${frac(main)}`, pct: Math.abs(main) / mx * 100, c: ok === false ? 'R' : 'A' }] }, { k: 'cap', t: badge || 'No comparison for this formula.' }] });
+  }
+  o.methods.push({ name: `Your shortcut: ${f.title}`, applicable: true, answer: clean(r.value), unit, steps, scenes, badge });
+}
+
+/* ---------- storage + validation ---------- */
+const DEFAULT_FILE = path.join(__dirname, '..', 'data', 'formulas.json');
+
+function loadFormulas(file = DEFAULT_FILE) {
+  try {
+    const a = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Array.isArray(a) ? a : [];
+  } catch { return []; }
+}
+
+function saveFormulas(list, file = DEFAULT_FILE) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = file + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(list, null, 2));
+  fs.renameSync(tmp, file);
+}
+
+function validateFormula(input) {
+  const inp = input && typeof input === 'object' ? input : {};
+  const str = (v, max, label) => {
+    const s = trim(v);
+    if (s.length > max) throw Error(`${label} is too long (max ${max} characters).`);
+    return s;
+  };
+  const title = str(inp.title, 100, 'Title');
+  if (!title) throw Error('Give the formula a title.');
+  const types = Array.isArray(inp.types) ? [...new Set(inp.types.map(String))] : [];
+  if (!types.length) throw Error('Choose at least one question type.');
+  if (types.some(t => t !== '*' && !Object.prototype.hasOwnProperty.call(TYPES, t))) throw Error('Unknown question type selected.');
+  const formula = str(inp.formula, 300, 'Formula text');
+  const expr = str(inp.expr, 300, 'Calculating expression');
+  const condition = str(inp.condition, 300, 'Condition');
+  if (!formula && !expr) throw Error('Write the formula text, a calculating expression, or both.');
+  if (expr) { try { checkSyntax(expr); } catch (e) { throw Error(`Expression problem: ${e.message}`); } }
+  if (condition) { try { checkSyntax(condition); } catch (e) { throw Error(`Condition problem: ${e.message}`); } }
+  let url = str(inp.sourceUrl, 300, 'Video link');
+  if (url && !/^https?:\/\//i.test(url)) throw Error('The video link must start with http:// or https://');
+  const time = str(inp.sourceTime, 20, 'Timestamp');
+  const id = /^[a-z0-9]{4,20}$/.test(trim(inp.id)) ? trim(inp.id) : Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  return {
+    id, title, types, formula, expr, condition,
+    when: str(inp.when, 400, '"When it works"'),
+    example: str(inp.example, 400, 'Example'),
+    compare: inp.compare !== false,
+    source: url || time ? { url, time } : null
+  };
+}
+
+module.exports = { TYPES, VARS_HELP, evaluate, checkSyntax, varsFor, applyFormulas, loadFormulas, saveFormulas, validateFormula };
+
+},
+"topics": function (module, exports, require, __dirname) {
+'use strict';
+/*
+ * Your Time & Work subtopic list, with what this app supports today.
+ * status: 'supported' | 'partial' | 'planned'
+ */
+const { TYPES } = require('./formulas');
+
+const TOPICS = [
+  { name: 'Work Rate / One-Day Work', status: 'partial', note: 'Shown inside every solution; no stand-alone "find one-day work" question yet.' },
+  { name: 'Basic Time & Work Problems', status: 'supported', example: 'A can complete a job in 12 days and B in 15 days. How long will they take together?' },
+  { name: 'LCM Method', status: 'supported', note: 'Shown as one of the methods whenever the times are whole numbers.', example: 'A can do a job in 20 days, B in 30 days and C in 60 days. How long will all three take together?' },
+  { name: 'Individual Work', status: 'partial', note: 'Finds the combined time; the reverse ("together 8 days, A alone 12, find B") is not supported yet.' },
+  { name: 'Two People Working Together', status: 'supported', example: 'A can finish a job in 10 days and B in 15 days. How long will they take together?' },
+  { name: 'Three People Working Together', status: 'supported', example: 'A, B and C can finish a job in 20, 30 and 60 days respectively. How long will all three take together?' },
+  { name: 'Efficiency & Time Relationship', status: 'planned' },
+  { name: 'Efficiency Ratio', status: 'partial', note: 'Only "ratio + combined days → total work units".', example: 'The efficiency of A and B is in the ratio 3:2. Together they finish a job in 12 days. What is the total work in units?' },
+  { name: 'Time Ratio', status: 'planned' },
+  { name: 'Men & Days', status: 'supported', example: '10 men can finish a job in 12 days. How many men are needed to finish it in 8 days?' },
+  { name: 'Men, Women & Children', status: 'supported', example: 'If 3 men or 5 women can finish a job in 12 days, how long will 6 men and 5 women take together?' },
+  { name: 'A Works Alone, B Joins', status: 'supported', example: 'A can do a job in 10 days. B (15 days alone) joins A after 5 days. In how many days is the job finished?' },
+  { name: 'A & B Work Together, One Leaves', status: 'supported', example: 'A can do a job in 10 days and B in 15 days. They work together for 3 days, then A leaves. How many days in all to finish the job?' },
+  { name: 'A Works, Then B Works', status: 'supported', example: 'A can do a job in 10 days and B in 15 days. A works alone for the first 4 days and then B finishes the rest alone. How many days in all?' },
+  { name: 'A, B & C Joining/Leaving', status: 'supported', example: 'A, B and C can do a job in 10, 15 and 30 days. A starts the job, B joins after 2 days and C joins after 4 days. In how many days is the job finished?' },
+  { name: 'Alternate Days', status: 'supported', example: 'A can finish a job in 10 days and B in 15 days. They work on alternate days, starting with A. How long to finish the job?' },
+  { name: 'Alternate Days with Different Efficiencies', status: 'supported', note: 'Two workers only; three workers in rotation are not supported yet.', example: 'A can finish a job in 12 days and B in 15 days. They work on alternate days, starting with B. How long to finish the job?' },
+  { name: 'Fraction of Work', status: 'supported', example: 'A completes 3/8 of a job in 9 days. How many days will A take to finish the whole job?' },
+  { name: 'Remaining Work', status: 'partial', note: 'Works inside "A leaves, B finishes the rest"; no stand-alone "x% remaining" question yet.' },
+  { name: 'Work Done in Different Days', status: 'supported', example: 'A completes 25% of a job in 5 days and B completes 40% of the same job in 8 days. How many days will they take together?' },
+  { name: 'Work Done in Different Hours', status: 'partial', note: 'Only through the men × days × hours question.' },
+  { name: 'Men × Days × Hours', status: 'supported', example: '10 men can build a wall in 12 days working 8 hours a day. How many days will 15 men take working 6 hours a day?' },
+  { name: 'Efficiency × Men × Days × Hours', status: 'planned' },
+  { name: 'Percentage Change in Efficiency', status: 'planned' },
+  { name: 'Percentage Change in Time', status: 'planned' },
+  { name: 'Work & Wages', status: 'supported', example: 'A can do a job in 12 days and B in 15 days. They are paid 1800 in total for working together until it is finished. What is each share?' },
+  { name: 'Wages Based on Efficiency', status: 'partial', note: 'Needs the days each person takes, not a ratio like "wages in the ratio 3:2".', example: 'A can do a job in 10 days and B in 15 days. They finish it together for a total payment of 2500. What does each get?' },
+  { name: 'Wages Based on Work Done', status: 'supported', example: 'A can do a job in 10 days and B in 20 days. A works for 4 days and B for 10 days. They are paid 900 in total. What does each get?' },
+  { name: 'Pipes & Cisterns (extra topic)', status: 'supported', example: 'A pipe fills a tank in 6 hours and another pipe empties it in 8 hours. If both are open, how long to fill the tank?' }
+];
+
+const has = v => v !== undefined && v !== null && v !== '';
+
+// Which of your subtopics does this solved question belong to?
+function describeTopic(o) {
+  const p = o.parsed || {};
+  const type = TYPES[p.type] || p.type;
+  let sub = type;
+  const ws = p.workers || [];
+  switch (p.type) {
+    case 'combined_work':
+      sub = ws.length === 2 ? 'Two People Working Together' : ws.length === 3 ? 'Three People Working Together' : `${ws.length} People Working Together`;
+      break;
+    case 'percentage_work': sub = 'Work Done in Different Days (percentages)'; break;
+    case 'partial_work': sub = 'Fraction of Work'; break;
+    case 'alternate_days': sub = 'Alternate Days'; break;
+    case 'efficiency_ratio': sub = 'Efficiency Ratio'; break;
+    case 'pipes_cisterns': sub = 'Pipes & Cisterns (extra topic)'; break;
+    case 'wages': sub = ws.some(w => has(w.daysWorked)) ? 'Wages Based on Work Done' : 'Wages Based on Efficiency (same time)'; break;
+    case 'group_work': sub = 'Men, Women & Children'; break;
+    case 'man_days': sub = p.base && has(p.base.hoursPerDay) ? 'Men × Days × Hours' : 'Men & Days'; break;
+    case 'join_leave': {
+      const before = ws.some(w => has(w.leavesBeforeEnd));
+      const stops = ws.filter(w => has(w.stop));
+      const late = ws.filter(w => has(w.start) && +w.start > 0);
+      if (ws.length >= 3) sub = 'A, B & C Joining/Leaving';
+      else if (before || (stops.length && !late.length)) sub = 'A & B Work Together, One Leaves';
+      else if (stops.length && late.length) sub = 'A Works, Then B Works';
+      else if (late.length) sub = 'A Works Alone, B Joins';
+      else sub = 'Joining & Leaving';
+      break;
+    }
+    default: break;
+  }
+  return { type, subtopic: sub };
+}
+
+module.exports = { TOPICS, describeTopic };
+
+}
+};
+(function runtime() {
+  const cache = {};
+  function req(name) {
+    if (name === 'node:fs') return {};
+    if (name === 'node:path') return { join: () => '' };
+    const k = name.replace('./', '');
+    if (!cache[k]) { const m = cache[k] = { exports: {} }; MODS[k](m, m.exports, req, ''); }
+    return cache[k].exports;
+  }
+  const S = req('./solver'), F = req('./formulas'), T = req('./topics');
+  const KEY = 'tw_formulas';
+  let mem = [];
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || mem; } catch { return mem; } };
+  const store = l => { mem = l; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch {} };
+  function simpleParse(q) {
+    const m = [...q.matchAll(/\b([A-Z])\b[^0-9]{0,45}?(\d+(?:\.\d+)?)\s*[Dd]ays?/g)];
+    if (m.length >= 2 && /together|both|combined/i.test(q)) return { type: 'combined_work', workers: m.slice(0, 8).map(x => ({ name: x[1], days: +x[2] })) };
+    throw Error('On the phone, typed questions work only for simple "working together" ones. For other types use "Practice by type" and enter the numbers.');
+  }
+  window.solveParsed = (parsed, question) => {
+    const out = F.applyFormulas(S.solveQuestion(parsed), load());
+    out.question = question;
+    if (out.ok) out.topic = T.describeTopic(out);
+    out.parser = 'phone version';
+    return out;
+  };
+  const reply = (body, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } }));
+  const realFetch = window.fetch.bind(window);
+  window.fetch = (url, o = {}) => {
+    if (typeof url !== 'string' || !url.startsWith('/api/')) return realFetch(url, o);
+    try {
+      const method = o.method || 'GET', body = o.body ? JSON.parse(o.body) : {};
+      if (url === '/api/health') return reply({ ok: true, openrouterConfigured: false });
+      if (url === '/api/topics') return reply({ topics: T.TOPICS });
+      if (url === '/api/solve') {
+        const q = String(body.question || '').trim();
+        return reply(window.solveParsed(simpleParse(q), q));
+      }
+      if (url === '/api/formulas' && method === 'GET') return reply({ formulas: load(), types: F.TYPES, vars: F.VARS_HELP });
+      if (url === '/api/formulas' && method === 'POST') {
+        const f = F.validateFormula(body), list = load().filter(x => x.id !== f.id);
+        list.push(f); store(list); return reply({ ok: true, formula: f });
+      }
+      if (url.startsWith('/api/formulas/') && method === 'DELETE') {
+        const id = decodeURIComponent(url.slice(14));
+        store(load().filter(x => x.id !== id)); return reply({ ok: true });
+      }
+      return reply({ error: 'Not found' }, 404);
+    } catch (e) { return reply({ error: e.message }, 400); }
+  };
+})();
+</script><script>
+/*
+ * Reusable step-by-step visual player.
+ *   Visual.mount(element, scenes)
+ * scenes = [{ title, blocks: [...] }]  (block kinds are documented in src/scenes.js)
+ * Works for every question type and every method: the server builds the scenes,
+ * this file only draws them.
+ */
+(function () {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function block(b) {
+    switch (b.k) {
+      case 'big':
+        return `<p class="vz-big">${esc(b.t)}</p>`;
+      case 'cap':
+        return `<p class="vz-cap">${esc(b.t)}</p>`;
+      case 'chips':
+        return '<div class="vz-chips">' + b.items.map(i => `<span class="vz-chip${i.hl ? ' hl' : ''}">${esc(i.t)}</span>`).join('') + '</div>';
+      case 'row': {
+        const h = b.h ? `height:${b.h}px;` : '';
+        let html = '<div class="vz-row">' + b.cells.map(c => `<div class="vz-seg ${esc(c.c || 'N')}" style="flex:${Number(c.f) || 1};${h}">${esc(c.t)}</div>`).join('') + '</div>';
+        if (b.cells.some(c => c.tick !== undefined && c.tick !== '')) {
+          html += '<div class="vz-row vz-ticks">' + b.cells.map(c => `<div style="flex:${Number(c.f) || 1}">${esc(c.tick === undefined ? '' : c.tick)}</div>`).join('') + '</div>';
+        }
+        return html;
+      }
+      case 'bars':
+        return '<div class="vz-bars">' + b.items.map(i => `<div class="vz-bar ${esc(i.c || 'N')}" style="width:${Math.max(6, Math.min(100, Number(i.pct) || 0))}%">${esc(i.t)}</div>`).join('') + '</div>';
+      case 'eq':
+        return '<div class="vz-eqs">' + b.lines.map(l => `<div class="vz-eq${l.b ? ' b' : ''}">${l.n !== undefined ? `<b>${esc(l.n)}</b>` : ''}<span>${esc(l.t)}</span></div>`).join('') + '</div>';
+      default:
+        return '';
+    }
+  }
+
+  function mount(el, scenes) {
+    if (!el || !Array.isArray(scenes) || !scenes.length) return;
+    let step = 0;
+    el.innerHTML = '<div class="vz-nav"></div><div class="vz-stage"></div><div class="vz-btns"><button type="button" class="vz-back">Back</button><button type="button" class="vz-next">Next step</button></div>';
+    const nav = el.querySelector('.vz-nav'), stage = el.querySelector('.vz-stage');
+    const back = el.querySelector('.vz-back'), next = el.querySelector('.vz-next');
+
+    function render() {
+      nav.innerHTML = '';
+      scenes.forEach((s, i) => {
+        const d = document.createElement('div');
+        d.className = 'vz-dot' + (i === step ? ' on' : i < step ? ' done' : '');
+        d.textContent = i + 1;
+        d.title = s.title || '';
+        d.onclick = () => { step = i; render(); };
+        nav.appendChild(d);
+      });
+      const t = document.createElement('span');
+      t.className = 'vz-title';
+      t.textContent = scenes[step].title || '';
+      nav.appendChild(t);
+      stage.innerHTML = scenes[step].blocks.map(block).join('');
+      next.textContent = step === scenes.length - 1 ? 'Start over' : 'Next step';
+      back.disabled = step === 0;
+    }
+    next.onclick = () => { step = (step + 1) % scenes.length; render(); };
+    back.onclick = () => { if (step > 0) { step--; render(); } };
+    render();
+  }
+
+  window.Visual = { mount };
+})();
+
+</script><script>
+/*
+ * Formula box (shown with every solution) + Formula library (add / edit / delete your own).
+ *   FormulaUI.render(formulasFromSolveResponse)
+ */
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = u => (/^https?:\/\//i.test(u || '') ? u : '');
+  const STATUS = {
+    ok: ['good', '✓ matches main answer'],
+    mismatch: ['warn', '⚠ differs from main answer'],
+    skipped: ['muted', 'Not applicable here'],
+    error: ['warn', 'Could not calculate'],
+    info: ['muted', 'Note']
+  };
+
+  let meta = { types: {}, vars: {} };
+  let saved = [];
+
+  function sourceHtml(src) {
+    if (!src) return '';
+    const url = safeUrl(src.url);
+    const label = 'Video' + (src.time ? ' @ ' + esc(src.time) : '');
+    return url ? `<span class="fsrc">Source: <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a></span>` : (src.time ? `<span class="fsrc">Source time: ${esc(src.time)}</span>` : '');
+  }
+
+  function builtinCard(f) {
+    return `<div class="fcard"><b>${esc(f.title)}</b><code>${esc(f.formula)}</code><div class="muted tiny">${esc(f.when)}</div>${f.worked ? `<div class="worked">With your numbers: ${esc(f.worked)}</div>` : ''}</div>`;
+  }
+
+  function customCard(f) {
+    const st = STATUS[f.status] || STATUS.info;
+    const badge = f.expr ? `<span class="badge ${st[0]}">${esc(st[1])}</span>` : '';
+    return `<div class="fcard mine"><b>${esc(f.title)}</b> ${badge}<code>${esc(f.formula)}</code>`
+      + (f.when ? `<div class="muted tiny">${esc(f.when)}</div>` : '')
+      + (f.calc ? `<div class="worked">${esc(f.calc)}</div>` : '')
+      + (f.message ? `<div class="muted tiny">${esc(f.message)}</div>` : '')
+      + (f.example ? `<div class="muted tiny">Example: ${esc(f.example)}</div>` : '')
+      + sourceHtml(f.source) + '</div>';
+  }
+
+  function render(f) {
+    const el = $('formulas');
+    if (!el) return;
+    if (!f) { el.innerHTML = ''; return; }
+    let html = '<div class="written">FORMULAS FOR THIS TYPE</div>' + (f.builtin || []).map(builtinCard).join('');
+    html += '<div class="written">YOUR FORMULAS & SHORTCUTS</div>';
+    html += (f.custom && f.custom.length)
+      ? f.custom.map(customCard).join('')
+      : '<p class="muted tiny">None of your saved formulas apply to this question type yet. Add some in the Formula library below.</p>';
+    el.innerHTML = html;
+  }
+
+  /* ---------- library ---------- */
+  async function load() {
+    try {
+      const d = await (await fetch('/api/formulas')).json();
+      meta = { types: d.types || {}, vars: d.vars || {} };
+      saved = d.formulas || [];
+    } catch { saved = []; }
+    draw();
+  }
+
+  function typeName(t) { return t === '*' ? 'Any type' : (meta.types[t] || t); }
+
+  function draw() {
+    const body = $('libbody');
+    if (!body) return;
+    const typeBoxes = ['*', ...Object.keys(meta.types)].map(t => `<label class="chk"><input type="checkbox" name="ftype" value="${esc(t)}"> ${esc(typeName(t))}</label>`).join('');
+    const varsHelp = Object.keys(meta.vars).map(t => `<div><b>${esc(typeName(t))}:</b> ${esc(meta.vars[t])}</div>`).join('');
+    body.innerHTML = `
+      <p class="muted tiny">Save formulas and shortcuts you find useful. Text-only notes are fine. If you also write a calculating expression, the app puts in the numbers from the question, shows the working, and checks it against the main solver (✓ or ⚠).</p>
+      <form id="fform">
+        <input type="hidden" id="f_id">
+        <label>Title <input id="f_title" maxlength="100" placeholder="Two-worker shortcut"></label>
+        <div class="fl">Applies to <div class="chks">${typeBoxes}</div></div>
+        <label>Formula (as you would write it) <input id="f_formula" maxlength="300" placeholder="Time together = (a × b) ÷ (a + b)"></label>
+        <label>Calculating expression (optional) <input id="f_expr" maxlength="300" placeholder="(a*b)/(a+b)"></label>
+        <label>Only when (optional condition) <input id="f_cond" maxlength="300" placeholder="n == 2"></label>
+        <label>When does it work? <input id="f_when" maxlength="400" placeholder="Exactly two workers working together"></label>
+        <label>Example <input id="f_example" maxlength="400" placeholder="A = 12, B = 15 → (12×15)/(12+15) = 6 2/3"></label>
+        <label>Video link (optional) <input id="f_url" maxlength="300" placeholder="https://www.youtube.com/watch?v=…"></label>
+        <label>Timestamp (optional) <input id="f_time" maxlength="20" placeholder="12:35"></label>
+        <label class="chk"><input type="checkbox" id="f_cmp" checked> Compare with the main solver's answer</label>
+        <div class="actions"><button type="submit" class="primary">Save formula</button><button type="button" id="f_clear">Clear</button></div>
+        <div id="f_err" class="error" hidden></div>
+      </form>
+      <details class="vars"><summary>Variables you can use in expressions</summary>${varsHelp}<div class="muted tiny">Operators: + − × ÷ ^ ( ), comparisons (== != &lt; &gt; &lt;= &gt;=), && ||. Functions: min, max, abs, sqrt, round, floor, ceil, gcd, lcm.</div></details>
+      <h3>Saved formulas (${saved.length})</h3>
+      ${saved.length ? saved.map(f => `<div class="fcard"><b>${esc(f.title)}</b> <span class="muted tiny">${esc((f.types || []).map(typeName).join(', '))}</span><code>${esc(f.formula || f.expr)}</code>${f.expr && f.formula ? `<div class="muted tiny">Expression: ${esc(f.expr)}${f.condition ? ' · only when ' + esc(f.condition) : ''}</div>` : ''}${sourceHtml(f.source)}<div class="actions"><button type="button" data-edit="${esc(f.id)}">Edit</button><button type="button" data-del="${esc(f.id)}">Delete</button></div></div>`).join('') : '<p class="muted tiny">Nothing saved yet.</p>'}`;
+
+    $('fform').onsubmit = save;
+    $('f_clear').onclick = clearForm;
+    body.querySelectorAll('[data-edit]').forEach(b => { b.onclick = () => edit(b.dataset.edit); });
+    body.querySelectorAll('[data-del]').forEach(b => { b.onclick = () => del(b.dataset.del); });
+  }
+
+  function clearForm() {
+    $('fform').reset();
+    $('f_id').value = '';
+    $('f_cmp').checked = true;
+    $('f_err').hidden = true;
+  }
+
+  function edit(id) {
+    const f = saved.find(x => x.id === id);
+    if (!f) return;
+    $('f_id').value = f.id;
+    $('f_title').value = f.title || '';
+    $('f_formula').value = f.formula || '';
+    $('f_expr').value = f.expr || '';
+    $('f_cond').value = f.condition || '';
+    $('f_when').value = f.when || '';
+    $('f_example').value = f.example || '';
+    $('f_url').value = (f.source && f.source.url) || '';
+    $('f_time').value = (f.source && f.source.time) || '';
+    $('f_cmp').checked = f.compare !== false;
+    document.querySelectorAll('input[name="ftype"]').forEach(c => { c.checked = (f.types || []).includes(c.value); });
+    $('lib').open = true;
+    $('fform').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function save(ev) {
+    ev.preventDefault();
+    const types = [...document.querySelectorAll('input[name="ftype"]:checked')].map(c => c.value);
+    const body = {
+      id: $('f_id').value, title: $('f_title').value, types, formula: $('f_formula').value, expr: $('f_expr').value,
+      condition: $('f_cond').value, when: $('f_when').value, example: $('f_example').value,
+      sourceUrl: $('f_url').value, sourceTime: $('f_time').value, compare: $('f_cmp').checked
+    };
+    try {
+      const r = await fetch('/api/formulas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!r.ok) throw Error(d.error || 'Could not save');
+      await load();
+      clearForm();
+    } catch (e) {
+      $('f_err').hidden = false;
+      $('f_err').textContent = e.message;
+    }
+  }
+
+  async function del(id) {
+    if (!confirm('Delete this formula?')) return;
+    await fetch('/api/formulas/' + encodeURIComponent(id), { method: 'DELETE' });
+    await load();
+  }
+
+  window.FormulaUI = { render };
+  load();
+})();
+
+</script><script>
+const $ = id => document.getElementById(id);
+let last = null;
+
+const examples = [
+  'A can complete a job in 12 days and B can complete it in 15 days. How long will they take together?',
+  'A completes 20% of a job in 4 days. B completes 30% of the same job in 5 days. How many days will they take together?',
+  'A completes 17/27 of a job in 34 days. How many days will A take to finish the whole job?',
+  'A can finish a job in 12 days and B in 15 days. They work on alternate days, starting with A. How long to finish the job?',
+  'A pipe fills a tank in 6 hours and another pipe empties it in 8 hours. If both are open, how long to fill the tank?',
+  'A can do a job in 12 days and B in 15 days. They are paid 1800 in total for working together until it is finished. What is each share?',
+  'A can do a job in 10 days and B in 15 days. They work together for 3 days, then A leaves. How many days in all to finish the job?',
+  'If 3 men or 5 women can finish a job in 12 days, how long will 6 men and 5 women take together?',
+  '10 men can build a wall in 12 days working 8 hours a day. How many days will 15 men take working 6 hours a day?'
+];
+let ex = 0;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function health() {
+  try {
+    const d = await (await fetch('/api/health')).json();
+    $('status').textContent = d.openrouterConfigured ? `${d.provider === 'gemini' ? 'Gemini' : 'OpenRouter'} ready · ${d.model}` : 'Phone version · no API key';
+  } catch {
+    $('status').textContent = 'Server unavailable';
+  }
+}
+
+function bar(name, widthPct, cls, label) {
+  return `<div class="barrow"><b>${esc(name)}</b><div class="track"><div class="fill ${cls}" style="width:${Math.max(2, Math.min(100, widthPct))}%"></div></div><span>${esc(label)}</span></div>`;
+}
+
+function visual(v) {
+  if (!v) return '';
+  if (v.type === 'combined_work' || v.type === 'percentage_work') {
+    const val = w => (w.percentPerDay !== undefined ? w.percentPerDay : w.rate);
+    const max = Math.max(...v.workers.map(val));
+    return '<h3>Daily work comparison</h3>'
+      + v.workers.map((w, i) => bar(w.name, val(w) / max * 100, i % 2 ? 'purple' : '', `${Number(val(w)).toFixed(4)}% / day`)).join('')
+      + `<p><b>Combined daily work:</b> ${Number(v.combinedRate).toFixed(4)}% per day</p>`;
+  }
+  if (v.type === 'bars') {
+    return `<h3>${esc(v.title || '')}</h3>` + v.items.map((it, i) => bar(it.name, it.value, i % 2 ? 'purple' : '', it.label)).join('');
+  }
+  if (v.type === 'alternate_days') {
+    return '<h3>Day-by-day timeline</h3><div class="timeline">'
+      + v.rows.map(r => `<div class="day"><strong>${esc(r.worker)}</strong>Day ${r.day}<br>${(r.work * 100).toFixed(2)}%</div>`).join('') + '</div>';
+  }
+  if (v.type === 'partial_work') {
+    return `<h3>Work completed</h3><div class="track" style="height:23px"><div class="fill" style="height:23px;width:${v.completed * 100}%"></div></div><p>${esc(v.fraction)} completed in ${v.days} days · ${v.dailyRate.toFixed(4)}% per day</p>`;
+  }
+  if (v.type === 'efficiency_ratio') {
+    const max = Math.max(...v.ratio.map(x => x.value));
+    return '<h3>Efficiency ratio</h3>' + v.ratio.map((r, i) => bar(r.name, r.value / max * 100, i % 2 ? 'purple' : '', `${r.value} units`)).join('');
+  }
+  return '';
+}
+
+function methodCard(m, i) {
+  if (!m.applicable) {
+    return `<article class="method"><h3>${esc(m.name)}</h3><p class="no">Not applicable: ${esc(m.reason || 'Not suitable for this question.')}</p></article>`;
+  }
+  const hasAnswer = m.answer !== undefined && m.answer !== null;
+  const title = esc(m.name) + (hasAnswer ? ` — ${esc(String(m.answer))}${m.unit ? ' ' + esc(m.unit) : ''}` : '');
+  const badge = m.badge ? ` <span class="badge ${m.badge.startsWith('✓') ? 'good' : 'warn'}">${esc(m.badge)}</span>` : '';
+  const player = m.scenes && m.scenes.length ? `<div class="written">VISUAL STEP-BY-STEP</div><div class="vz" id="vz${i}"></div><div class="written">WRITTEN STEPS</div>` : '';
+  return `<article class="method"><h3>${title}${badge}</h3>${player}<ol>${(m.steps || []).map(s => '<li>' + esc(s) + '</li>').join('')}</ol></article>`;
+}
+
+function show(d) {
+  last = d;
+  if (d.unsupported) {
+    $('error').hidden = false;
+    $('error').textContent = 'Not supported yet. ' + (d.closestTopic ? 'This looks like: ' + d.closestTopic + '. ' : '') + d.reason + ' ' + (d.missing || '') + ' See "Question types" at the bottom of the page for what is supported.';
+    $('result').hidden = true;
+    return;
+  }
+  $('error').hidden = true;
+  $('result').hidden = false;
+  $('answer').textContent = d.finalAnswer;
+  $('kind').textContent = 'Question type: ' + d.questionType + (d.topic ? ' · Topic: ' + d.topic.subtopic : '') + ' · read by ' + d.parser;
+  $('parsed').textContent = JSON.stringify(d.parsed, null, 2);
+  $('visual').innerHTML = visual(d.visualization);
+  $('explanation').innerHTML =
+    '<div class="lang"><b>ENGLISH</b><ol>' + d.explanation.en.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>'
+    + '<div class="lang"><b>தமிழ்</b><ol>' + d.explanation.ta.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>';
+  $('methods').innerHTML = d.methods.map(methodCard).join('');
+  if (window.FormulaUI) FormulaUI.render(d.formulas);
+  d.methods.forEach((m, i) => { if (m.scenes && m.scenes.length && window.Visual) Visual.mount(document.getElementById('vz' + i), m.scenes); });
+}
+
+$('solve').onclick = async () => {
+  const question = $('question').value.trim();
+  if (!question) { $('error').hidden = false; $('error').textContent = 'Paste a question first.'; return; }
+  $('solve').disabled = true;
+  $('solve').textContent = 'Solving…';
+  $('error').hidden = true;
+  try {
+    const r = await fetch('/api/solve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, useDemo: $('demo').checked }) });
+    const d = await r.json();
+    if (!r.ok) throw Error(d.error || 'Could not solve');
+    show(d);
+  } catch (e) {
+    $('error').hidden = false;
+    $('error').textContent = e.message;
+    $('result').hidden = true;
+  } finally {
+    $('solve').disabled = false;
+    $('solve').textContent = 'Solve question';
+  }
+};
+
+$('example').onclick = () => { $('question').value = examples[ex++ % examples.length]; };
+
+$('copy').onclick = async () => {
+  if (!last) return;
+  const t = `Question: ${last.question}\nAnswer: ${last.finalAnswer}\n\n`
+    + last.methods.map(m => m.name + '\n' + (m.steps || [m.reason]).join('\n')).join('\n\n');
+  try {
+    await navigator.clipboard.writeText(t);
+    $('copy').textContent = 'Copied!';
+    setTimeout(() => { $('copy').textContent = 'Copy solution'; }, 1300);
+  } catch {
+    $('copy').textContent = 'Copy unavailable';
+  }
+};
+
+async function loadTopics() {
+  const box = $('typesbody');
+  if (!box) return;
+  try {
+    const d = await (await fetch('/api/topics')).json();
+    const mark = { supported: '✓', partial: '◐', planned: '✗' };
+    box.innerHTML = '<p class="muted tiny">✓ supported · ◐ partly (see note) · ✗ not yet. Click <b>Try</b> to put an example in the question box.</p>'
+      + d.topics.map((t, i) => `<div class="trow"><span class="tmark ${t.status}">${mark[t.status] || ''}</span><div class="tname"><b>${esc(t.name)}</b>${t.note ? `<div class="muted tiny">${esc(t.note)}</div>` : ''}</div>${t.example ? `<button type="button" data-ex="${i}">Try</button>` : ''}</div>`).join('');
+    box.querySelectorAll('[data-ex]').forEach(b => {
+      b.onclick = () => { $('question').value = d.topics[+b.dataset.ex].example; window.scrollTo({ top: 0, behavior: 'smooth' }); $('question').focus(); };
+    });
+  } catch { box.textContent = 'Could not load the list.'; }
+}
+
+health();
+loadTopics();
+
+</script><script>
+(function practice() {
+  const W = (name, days, extra) => Object.assign({ name, days }, extra);
+  const P = {
+    'Working together': { type: 'combined_work', workers: [W('A', 12), W('B', 15)] },
+    'Percentage work': { type: 'percentage_work', workers: [W('A', 4, { percent: 20 }), W('B', 5, { percent: 30 })] },
+    'Fraction of work': { type: 'partial_work', worker: 'A', fraction: '17/27', days: 34 },
+    'Alternate days': { type: 'alternate_days', workers: [W('A', 12), W('B', 15)], first: 'A', target: 'full' },
+    'Efficiency ratio': { type: 'efficiency_ratio', ratio: { A: 3, B: 2 }, combinedDays: 12 },
+    'Pipes and cisterns': { type: 'pipes_cisterns', pipes: [{ name: 'P1', hours: 6, kind: 'inlet' }, { name: 'P2', hours: 8, kind: 'outlet' }] },
+    'Wages': { type: 'wages', workers: [W('A', 12), W('B', 15)], total: 1800 },
+    'One leaves': { type: 'join_leave', workers: [W('A', 10, { start: 0, stop: 3 }), W('B', 15)] },
+    'Men and women': { type: 'group_work', equivalents: [{ name: 'men', count: 3 }, { name: 'women', count: 5 }], days: 12, query: [{ name: 'men', count: 6 }, { name: 'women', count: 5 }] },
+    'Men x days x hours': { type: 'man_days', base: { workers: 10, days: 12, hoursPerDay: 8 }, query: { workers: 15, hoursPerDay: 6 }, find: 'days' }
+  };
+  const box = document.createElement('section');
+  box.className = 'panel';
+  box.innerHTML = '<label for="ptype"><b>Practice by type</b> (change the numbers)</label> <select id="ptype"></select><div id="pfields"></div><button type="button" class="primary" id="pgo">Solve these numbers</button>';
+  document.querySelector('header').after(box);
+  const sel = box.querySelector('#ptype'), fields = box.querySelector('#pfields');
+  Object.keys(P).forEach(k => sel.add(new Option(k, k)));
+  let cur, binds;
+  function draw() {
+    cur = JSON.parse(JSON.stringify(P[sel.value])); binds = []; fields.innerHTML = '';
+    (function walk(obj, label) {
+      Object.keys(obj).forEach(k => {
+        const v = obj[k], n = (label + ' ' + (Array.isArray(obj) ? +k + 1 : k)).trim();
+        if (v && typeof v === 'object') return walk(v, n);
+        if (['type', 'kind', 'find', 'name', 'worker'].includes(k)) return;
+        const l = document.createElement('label'), i = document.createElement('input');
+        l.style.display = 'block'; l.textContent = n + ' ';
+        i.value = v; i.style.width = '7em'; i.style.fontSize = '16px';
+        l.appendChild(i); fields.appendChild(l); binds.push([obj, k, typeof v, i]);
+      });
+    })(cur, '');
+  }
+  sel.onchange = draw; draw();
+  box.querySelector('#pgo').onclick = () => {
+    try {
+      binds.forEach(([o, k, t, i]) => { o[k] = t === 'number' ? Number(i.value) : i.value.trim(); });
+      show(window.solveParsed(JSON.parse(JSON.stringify(cur)), sel.value));
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    } catch (e) {
+      const el = document.getElementById('error');
+      el.hidden = false; el.textContent = e.message; document.getElementById('result').hidden = true;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+  const demo = document.getElementById('demo');
+  demo.checked = true; demo.closest('label').hidden = true;
+  const tiny = document.querySelector('#solve').closest('section').querySelector('p.tiny');
+  if (tiny) tiny.textContent = 'Phone version: no AI. The local math engine calculates the answer.';
+})();
+</script></body></html>
